@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>現場配置アプリ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+
+:root {
+  --orange: #1A56A0;
+  --orange-light: #2870C8;
+  --dark: #0D2B5E;
+  --mid: #2C4A7A;
+  --gray: #6B7FA8;
+  --light: #EEF2FA;
+  --border: #CFDAF0;
+  --white: #FFFFFF;
+  --green: #34C759;
+  --blue: #1A56A0;
+  --red: #FF3B30;
+  --yellow: #FF9500;
+  --shadow: 0 1px 4px rgba(13,43,94,0.12), 0 4px 16px rgba(13,43,94,0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--light);
+  color: var(--dark);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* NAV */
+.nav-bar {
+  background: rgba(28,28,30,0.97);
+  backdrop-filter: blur(12px);
+  position: fixed; top:0; left:0; right:0; z-index:300;
+}
+.nav-inner {
+  display: flex; align-items: center;
+  height: 52px; padding: 0 14px; gap: 6px;
+}
+.nav-logo { display:flex; align-items:center; gap:8px; flex:1; min-width:0; }
+.nav-logo-icon {
+  width:32px; height:32px;
+  border-radius:8px; overflow:hidden; flex-shrink:0;
+  background:#fff; display:flex; align-items:center; justify-content:center;
+}
+.nav-logo-icon img { width:28px; height:28px; object-fit:contain; }
+.nav-logo-text { font-size:15px; font-weight:900; color:#fff; letter-spacing:.04em; white-space:nowrap; }
+.nav-tabs { display:flex; gap:3px; }
+.nav-tab {
+  padding:6px 10px; border-radius:8px; font-size:12px; font-weight:700;
+  color:var(--gray); cursor:pointer; border:none; background:transparent;
+  font-family:inherit; letter-spacing:.02em; white-space:nowrap;
+}
+.nav-tab.active { background:var(--orange); color:#fff; }
+
+/* PAGE */
+.page { display:none; padding-top:60px; min-height:100vh; padding-bottom:48px; }
+.page.active { display:block; }
+.page-content { max-width:700px; margin:0 auto; padding:14px; }
+
+/* CARDS */
+.card {
+  background:var(--white); border-radius:16px;
+  margin-bottom:12px; box-shadow:var(--shadow); overflow:hidden;
+}
+.card-header {
+  background:var(--dark); padding:11px 15px;
+  display:flex; align-items:center; gap:10px;
+}
+.card-header-num {
+  width:26px; height:26px; background:var(--orange); border-radius:7px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:13px; font-weight:900; color:#fff; flex-shrink:0;
+}
+.card-header-title {
+  flex:1; font-size:15px; font-weight:700; color:#fff;
+  min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.card-header-badge {
+  font-size:11px; padding:2px 8px; border-radius:6px;
+  background:rgba(255,255,255,0.15); color:#ccc; white-space:nowrap;
+}
+.btn-remove-card {
+  display:flex; align-items:center; gap:4px;
+  padding:5px 10px; height:28px;
+  background:rgba(255,59,48,.22);
+  border:none; border-radius:8px; color:#ff6b60; font-size:11px; font-weight:700;
+  cursor:pointer; flex-shrink:0; white-space:nowrap; font-family:inherit;
+}
+.card-body { padding:14px 15px; }
+
+/* FIELD */
+.field { margin-bottom:13px; }
+.field:last-child { margin-bottom:0; }
+.field-label {
+  font-size:11px; font-weight:700; color:var(--gray);
+  margin-bottom:6px; letter-spacing:.06em; text-transform:uppercase;
+}
+.divider { height:1px; background:var(--border); margin:13px 0; }
+
+/* CHIPS */
+.chip-group { display:flex; flex-wrap:wrap; gap:7px; }
+.chip {
+  padding:7px 13px; border-radius:20px; border:1.5px solid var(--border);
+  background:var(--white); font-family:inherit; font-size:13px; font-weight:500;
+  color:var(--mid); cursor:pointer; transition:all .15s; user-select:none;
+}
+.chip.active { background:var(--dark); border-color:var(--dark); color:#fff; font-weight:700; }
+.chip.used { opacity:.28; cursor:not-allowed; pointer-events:none; }
+.chip:active:not(.used) { transform:scale(.95); }
+
+/* STAFF CHIP */
+.staff-chip {
+  padding:7px 12px; border-radius:20px; border:1.5px solid var(--border);
+  background:var(--white); font-size:13px; font-weight:500; color:var(--mid);
+  cursor:pointer; transition:all .15s; user-select:none;
+  display:flex; align-items:center; gap:6px;
+}
+.staff-chip .rbadge {
+  font-size:10px; padding:1px 5px; border-radius:4px;
+  background:var(--border); color:var(--gray); font-weight:700;
+}
+.staff-chip.active { background:var(--dark); border-color:var(--dark); color:#fff; }
+.staff-chip.active .rbadge { background:rgba(255,255,255,.2); color:rgba(255,255,255,.8); }
+.staff-chip.used { opacity:.28; cursor:not-allowed; pointer-events:none; }
+.staff-chip.off { opacity:.25; cursor:not-allowed; pointer-events:none; }
+
+/* SELECTED STAFF LIST */
+.selected-staff-list { display:flex; flex-direction:column; gap:8px; margin-top:8px; }
+.staff-row-item {
+  background:var(--light); border-radius:10px;
+  padding:9px 11px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+}
+.staff-row-name {
+  font-size:13px; font-weight:700; color:var(--dark);
+  min-width:60px; display:flex; align-items:center; gap:5px;
+}
+.staff-row-name .rbadge {
+  font-size:10px; padding:1px 5px; border-radius:4px;
+  background:var(--border); color:var(--gray); font-weight:700;
+}
+.staff-tool-chips { display:flex; flex-wrap:wrap; gap:5px; flex:1; }
+.tool-mini-chip {
+  padding:4px 10px; border-radius:12px; border:1.5px solid var(--border);
+  background:var(--white); font-size:12px; color:var(--mid);
+  cursor:pointer; user-select:none; transition:all .12s;
+}
+.tool-mini-chip.active {
+  background:#1C3A5C; border-color:#1C3A5C; color:#fff; font-weight:700;
+}
+
+/* UNNAMED WORKERS */
+.unnamed-list { display:flex; flex-direction:column; gap:8px; margin-top:6px; }
+.unnamed-row {
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+}
+.unnamed-role-chip {
+  padding:7px 12px; border-radius:20px; border:1.5px solid var(--border);
+  background:var(--white); font-size:13px; color:var(--mid);
+  cursor:pointer; user-select:none; transition:all .12s;
+}
+.unnamed-role-chip.active {
+  background:var(--yellow); border-color:var(--yellow); color:#fff; font-weight:700;
+}
+.count-ctrl {
+  display:flex; align-items:center; gap:0; border:1.5px solid var(--border);
+  border-radius:10px; overflow:hidden; background:var(--white);
+}
+.count-btn {
+  width:34px; height:34px; border:none; background:transparent;
+  font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  color:var(--orange); font-weight:900;
+}
+.count-val {
+  width:32px; text-align:center; font-size:15px; font-weight:700; color:var(--dark);
+}
+
+/* VEHICLE */
+.vehicle-chip {
+  padding:7px 13px; border-radius:16px; border:1.5px solid var(--border);
+  background:var(--white); font-size:13px; color:var(--mid);
+  cursor:pointer; transition:all .15s; user-select:none;
+}
+.vehicle-chip.active {
+  background:#1C3A5C; border-color:#1C3A5C; color:#fff; font-weight:700;
+}
+
+/* INLINE ADD */
+.inline-add { display:flex; gap:7px; margin-top:7px; }
+.inline-add input { flex:1; }
+input[type="text"], textarea, select {
+  width:100%; border:1.5px solid var(--border); border-radius:10px;
+  padding:10px 12px; font-family:inherit; font-size:15px;
+  color:var(--dark); background:var(--white); outline:none;
+  transition:border-color .2s; -webkit-appearance:none;
+}
+input[type="text"]:focus, textarea:focus { border-color:var(--orange); }
+textarea { resize:vertical; min-height:60px; line-height:1.6; }
+.btn-small {
+  padding:10px 13px; background:var(--orange); color:#fff;
+  border:none; border-radius:10px; font-family:inherit; font-size:13px;
+  font-weight:700; cursor:pointer; white-space:nowrap;
+}
+.btn-small:active { opacity:.8; }
+
+/* FREE STAFF TAG */
+.free-staff-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:7px; }
+.free-tag {
+  display:flex; align-items:center; gap:4px; padding:5px 10px;
+  background:#FFF3E0; border:1.5px solid var(--orange);
+  border-radius:16px; font-size:12px; color:var(--orange); font-weight:700;
+}
+.free-tag .x {
+  width:15px; height:15px; background:var(--orange); color:#fff;
+  border:none; border-radius:50%; font-size:9px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+
+/* DATE BAR */
+.date-bar {
+  background:var(--white); border-radius:14px; padding:13px 15px;
+  margin-bottom:11px; box-shadow:var(--shadow);
+  display:flex; align-items:center; gap:12px;
+}
+.date-bar label { font-size:13px; font-weight:700; color:var(--gray); white-space:nowrap; }
+.date-bar input[type="date"] {
+  flex:1; border:none; font-family:inherit; font-size:18px;
+  font-weight:900; color:var(--dark); background:transparent; outline:none; min-width:0;
+}
+
+/* HOLIDAY STAFF */
+.holiday-card {
+  background:var(--white); border-radius:14px; padding:13px 15px;
+  margin-bottom:11px; box-shadow:var(--shadow);
+}
+.holiday-title {
+  font-size:12px; font-weight:700; color:var(--gray);
+  letter-spacing:.06em; margin-bottom:8px;
+}
+.holiday-chips { display:flex; flex-wrap:wrap; gap:7px; }
+.holiday-chip {
+  padding:6px 12px; border-radius:16px; border:1.5px solid var(--border);
+  background:var(--white); font-size:13px; color:var(--mid);
+  cursor:pointer; transition:all .15s; user-select:none;
+}
+.holiday-chip.active {
+  background:var(--red); border-color:var(--red); color:#fff; font-weight:700;
+}
+
+/* SECTION HEADER */
+.sec-header {
+  display:flex; align-items:center; justify-content:space-between;
+  margin:18px 0 8px;
+}
+.sec-title { font-size:12px; font-weight:700; color:var(--gray); letter-spacing:.08em; }
+.btn-add-site {
+  display:flex; align-items:center; gap:5px; padding:8px 13px;
+  background:var(--orange); color:#fff; border:none; border-radius:10px;
+  font-family:inherit; font-size:13px; font-weight:700; cursor:pointer;
+}
+.btn-add-site:active { opacity:.8; }
+
+/* CIRCLE MARK */
+.circle-mark-row {
+  display:flex; align-items:center; gap:8px; margin-top:4px;
+}
+.circle-mark-chip {
+  padding:6px 14px; border-radius:20px; border:1.5px solid var(--border);
+  background:var(--white); font-size:13px; color:var(--mid);
+  cursor:pointer; transition:all .15s; user-select:none;
+}
+.circle-mark-chip.active {
+  background:var(--blue); border-color:var(--blue); color:#fff; font-weight:700;
+}
+.circle-input-small {
+  padding:7px 10px; border:1.5px solid var(--border); border-radius:8px;
+  font-family:inherit; font-size:13px; color:var(--dark); width:110px;
+  background:var(--white); outline:none;
+}
+.circle-input-small:focus { border-color:var(--orange); }
+
+/* CONFIRM */
+.confirm-date {
+  background:var(--white); border-radius:14px; padding:15px;
+  text-align:center; font-size:20px; font-weight:900;
+  margin-bottom:12px; box-shadow:var(--shadow);
+}
+.confirm-off {
+  background:#FFF5F5; border-radius:12px; padding:10px 14px;
+  margin-bottom:12px; font-size:13px; color:var(--red);
+  border:1px solid #FFCCCC;
+}
+.confirm-off strong { font-weight:700; }
+.confirm-card { background:var(--white); border-radius:16px; margin-bottom:11px; box-shadow:var(--shadow); overflow:hidden; }
+.confirm-card-header {
+  background:var(--dark); padding:10px 14px;
+  display:flex; align-items:center; gap:9px;
+}
+.confirm-card-header .num {
+  width:24px; height:24px; background:var(--orange); border-radius:6px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:900; color:#fff; flex-shrink:0;
+}
+.confirm-card-header .nm { font-size:14px; font-weight:700; color:#fff; flex:1; }
+.confirm-card-header .gn { font-size:12px; color:#aaa; }
+.confirm-body { padding:12px 14px; }
+.c-row { display:flex; gap:8px; margin-bottom:7px; align-items:flex-start; }
+.c-row:last-child { margin-bottom:0; }
+.c-key { font-size:12px; font-weight:700; color:var(--gray); min-width:46px; padding-top:1px; }
+.c-val { font-size:13px; color:var(--dark); flex:1; line-height:1.7; }
+.c-staff-list { display:flex; flex-direction:column; gap:3px; }
+.c-staff-item { font-size:13px; }
+.c-staff-item .tools { color:var(--gray); font-size:12px; }
+
+/* SEND */
+.btn-send {
+  width:100%; padding:17px; background:var(--orange); color:#fff;
+  border:none; border-radius:14px; font-family:inherit; font-size:17px;
+  font-weight:900; cursor:pointer; letter-spacing:.05em;
+  box-shadow:0 4px 18px rgba(26,86,160,.35); margin:14px 0 6px;
+}
+.btn-send:active { transform:scale(.98); opacity:.9; }
+
+/* MODAL */
+.modal-overlay {
+  display:none; position:fixed; inset:0;
+  background:rgba(0,0,0,.6); z-index:500;
+  align-items:flex-end; justify-content:center;
+}
+.modal-overlay.open { display:flex; }
+.modal-box {
+  background:var(--white); border-radius:20px 20px 0 0;
+  width:100%; max-width:700px; max-height:82vh;
+  display:flex; flex-direction:column; overflow:hidden;
+}
+.modal-head {
+  background:var(--dark); padding:15px 18px;
+  display:flex; align-items:center; justify-content:space-between; flex-shrink:0;
+}
+.modal-head h3 { font-size:15px; font-weight:900; color:#fff; }
+.modal-close {
+  width:30px; height:30px; background:rgba(255,255,255,.15);
+  border:none; border-radius:8px; color:#fff; font-size:17px;
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+}
+.modal-body { overflow-y:auto; flex:1; padding:15px 18px; }
+.output-text {
+  font-size:13px; line-height:1.9; white-space:pre-wrap; word-break:break-word;
+  color:var(--dark); background:#FAFAFA; border-radius:10px;
+  padding:13px; border:1px solid var(--border);
+}
+.modal-foot {
+  padding:12px 18px; display:flex; flex-direction:column; gap:7px;
+  flex-shrink:0; border-top:1px solid var(--border);
+}
+.btn-copy {
+  width:100%; padding:14px; background:var(--green); color:#fff;
+  border:none; border-radius:12px; font-family:inherit;
+  font-size:15px; font-weight:900; cursor:pointer;
+}
+.btn-copy.done { background:var(--mid); }
+.line-hint { text-align:center; font-size:12px; color:var(--gray); line-height:1.6; }
+
+/* ADMIN */
+.adm-section { background:var(--white); border-radius:16px; margin-bottom:13px; box-shadow:var(--shadow); overflow:hidden; }
+.adm-head { background:var(--dark); padding:11px 15px; }
+.adm-head-title { font-size:14px; font-weight:700; color:#fff; letter-spacing:.04em; }
+.adm-body { padding:13px 15px; }
+.adm-list { list-style:none; margin-bottom:9px; }
+.adm-item {
+  display:flex; align-items:center; gap:9px;
+  padding:9px 0; border-bottom:1px solid var(--border);
+}
+.adm-item:last-child { border-bottom:none; }
+.adm-item-name { flex:1; font-size:14px; color:var(--dark); }
+.adm-badge {
+  font-size:11px; padding:2px 7px; border-radius:5px;
+  background:var(--light); color:var(--gray); font-weight:700;
+}
+.adm-badge.社員 { background:#E3F2FD; color:#1565C0; }
+.adm-badge.外注 { background:#FFF3E0; color:#E65100; }
+.adm-badge.職長 { background:#E8F5E9; color:#2E7D32; }
+.adm-badge.監督 { background:#FCE4EC; color:#880E4F; }
+.btn-del {
+  width:28px; height:28px; background:#FFE5E5; border:none;
+  border-radius:7px; color:var(--red); font-size:13px;
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+}
+.empty-hint { text-align:center; color:var(--gray); font-size:13px; padding:14px 0; }
+.adm-add-row { display:flex; gap:7px; margin-top:7px; flex-wrap:wrap; }
+.adm-add-row input { flex:1; min-width:100px; }
+.role-sel {
+  padding:10px 8px; border:1.5px solid var(--border); border-radius:10px;
+  font-family:inherit; font-size:13px; color:var(--dark);
+  background:var(--white); outline:none; -webkit-appearance:none; cursor:pointer;
+}
+
+/* FLOATING ADD BUTTON */
+.fab {
+  position: fixed;
+  bottom: 24px;
+  right: 20px;
+  z-index: 250;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
+  background: var(--orange);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(26,86,160,0.45);
+  letter-spacing: .03em;
+  transition: transform .15s, box-shadow .15s;
+}
+.fab:active { transform: scale(.96); box-shadow: 0 2px 10px rgba(212,80,10,.4); }
+.fab.visible { display: flex; }
+</style>
+</head>
+<body>
+
+<div class="nav-bar">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="nav-logo-icon"><img id="logoImg" src="" alt=""></div>
+      <div class="nav-logo-text">現場配置</div>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showPage('input')">配置入力</button>
+      <button class="nav-tab" onclick="showPage('confirm')">確認・送信</button>
+      <button class="nav-tab" onclick="showPage('admin')">管理</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== INPUT PAGE ========== -->
+<div class="page active" id="page-input">
+  <div class="page-content">
+
+    <!-- 日付 -->
+    <div class="date-bar">
+      <label>📅 作業日</label>
+      <input type="date" id="workDate" oninput="saveState()">
+    </div>
+
+    <!-- 休みスタッフ -->
+    <div class="holiday-card">
+      <div class="holiday-title">🏖 休みのスタッフ</div>
+      <div class="holiday-chips" id="holidayChips">
+        <span style="font-size:12px;color:var(--gray)">管理画面でスタッフを登録してください</span>
+      </div>
+    </div>
+
+    <!-- 現場一覧 -->
+    <div class="sec-header">
+      <div class="sec-title">現場（最大10件）</div>
+      <button class="btn-add-site" onclick="addSite()">＋ 現場を追加</button>
+    </div>
+    <div id="siteList"></div>
+    <div id="noSiteHint" class="empty-hint" style="padding:28px 0">「現場を追加」から始めてください</div>
+
+  </div>
+</div>
+
+<!-- ========== CONFIRM PAGE ========== -->
+<div class="page" id="page-confirm">
+  <div class="page-content">
+    <div class="confirm-date" id="confirmDate">—</div>
+    <div id="confirmOff" style="display:none"></div>
+    <div id="confirmList"></div>
+    <div id="noConfirmHint" class="empty-hint">まだ現場が登録されていません</div>
+    <button class="btn-send" id="btnSend" onclick="openModal()" style="display:none">
+      📋 LINEメッセージを作成する
+    </button>
+  </div>
+</div>
+
+<!-- ========== ADMIN PAGE ========== -->
+<div class="page" id="page-admin">
+  <div class="page-content">
+
+    <div class="adm-section">
+      <div class="adm-head"><div class="adm-head-title">👷 スタッフ登録</div></div>
+      <div class="adm-body">
+        <ul class="adm-list" id="admStaffList"></ul>
+        <div class="adm-add-row">
+          <input type="text" id="newStaffName" placeholder="氏名">
+          <select class="role-sel" id="newStaffRole">
+            <option value="社員">社員</option>
+            <option value="外注">外注</option>
+            <option value="職長">職長</option>
+            <option value="監督">監督</option>
+          </select>
+          <button class="btn-small" onclick="addStaffM()">追加</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="adm-section">
+      <div class="adm-head"><div class="adm-head-title">🏢 ゼネコン・元請け登録</div></div>
+      <div class="adm-body">
+        <ul class="adm-list" id="admGenconList"></ul>
+        <div class="adm-add-row">
+          <input type="text" id="newGencon" placeholder="ゼネコン・元請け名">
+          <button class="btn-small" onclick="addGenconM()">追加</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="adm-section">
+      <div class="adm-head"><div class="adm-head-title">📍 現場名登録</div></div>
+      <div class="adm-body">
+        <ul class="adm-list" id="admSiteNameList"></ul>
+        <div class="adm-add-row">
+          <input type="text" id="newSiteName" placeholder="現場名">
+          <button class="btn-small" onclick="addSiteNameM()">追加</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="adm-section">
+      <div class="adm-head"><div class="adm-head-title">🔵 現場マーク（〇の選択肢）登録</div></div>
+      <div class="adm-body">
+        <ul class="adm-list" id="admMarkList"></ul>
+        <div class="adm-add-row">
+          <input type="text" id="newMark" placeholder="例：A現場、重要、要注意など">
+          <button class="btn-small" onclick="addMarkM()">追加</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="adm-section">
+      <div class="adm-head"><div class="adm-head-title">🔧 道具登録</div></div>
+      <div class="adm-body">
+        <ul class="adm-list" id="admToolList"></ul>
+        <div class="adm-add-row">
+          <input type="text" id="newTool" placeholder="道具名">
+          <button class="btn-small" onclick="addToolM()">追加</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="adm-section">
+      <div class="adm-head"><div class="adm-head-title">🚜 車両登録</div></div>
+      <div class="adm-body">
+        <ul class="adm-list" id="admVehicleList"></ul>
+        <div class="adm-add-row">
+          <input type="text" id="newVehicle" placeholder="車両名">
+          <button class="btn-small" onclick="addVehicleM()">追加</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========== MODAL ========== -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOut(event)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>✅ LINE送信用メッセージ</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="output-text" id="outputText"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-copy" id="copyBtn" onclick="doCopy()">コピーする → LINEに貼り付け</button>
+      <div class="line-hint">LINEグループを開いて、入力欄を長押し →「貼り付け」→ 送信</div>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING ADD SITE BUTTON -->
+<button class="fab" id="fabAddSite" onclick="addSite()">＋ 現場を追加</button>
+
+<script>
+const LOGO_B64 = "data:image/png;base64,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";
+// =========================================
+// DATA
+// =========================================
+let state = { workDate:'', holidayStaff:[], sites:[] };
+let masters = {
+  staff: [],
+  gencon: [],
+  siteName: [],
+  mark: [],
+  tool: ['コンプレッサー','手元'],
+  vehicle: ['4tダンプ','2tダンプ','10tダンプ','ユニック','バックホウ（大）','バックホウ（小）','ミニショベル','解体重機（大）','解体重機（中）','クレーン車','高所作業車','散水車','軽車両','コンテナボックス']
+};
+
+function saveAll() {
+  try {
+    localStorage.setItem('gapp_state', JSON.stringify(state));
+    localStorage.setItem('gapp_masters', JSON.stringify(masters));
+  } catch(e){}
+}
+function loadAll() {
+  try {
+    const s = localStorage.getItem('gapp_state');
+    const m = localStorage.getItem('gapp_masters');
+    if (s) state = JSON.parse(s);
+    if (m) masters = {...masters, ...JSON.parse(m)};
+  } catch(e){}
+}
+function saveState() {
+  state.workDate = document.getElementById('workDate').value;
+  saveAll();
+}
+
+// =========================================
+// NAV
+// =========================================
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const map={input:0,confirm:1,admin:2};
+  document.querySelectorAll('.nav-tab')[map[id]].classList.add('active');
+  // FAB: 配置入力ページのみ表示
+  const fab=document.getElementById('fabAddSite');
+  if(fab) fab.classList.toggle('visible', id==='input');
+  if(id==='confirm') renderConfirm();
+  if(id==='admin') renderAdmin();
+}
+
+// =========================================
+// SITE MANAGEMENT
+// =========================================
+let siteCounter = 0;
+
+function addSite() {
+  if (state.sites.length >= 10) { alert('現場は最大10件です'); return; }
+  const id = 'site_'+(++siteCounter);
+  state.sites.push({
+    id, gencon:'', siteName:'', mark:'',
+    staff:[],      // [{name, tools:[{name,qty}]}]
+    freeStaff:[],  // [{name}]  ← 手入力スタッフ（道具なし）
+    unnamed:[],    // [{role, count}]
+    vehicle:[], notes:''
+  });
+  saveAll();
+  renderSiteList();
+}
+
+function removeSite(id) {
+  state.sites = state.sites.filter(s=>s.id!==id);
+  saveAll();
+  renderSiteList();
+  refreshAllStaffChips();
+  refreshAllSiteNameChips();
+}
+
+function getSite(id) { return state.sites.find(s=>s.id===id); }
+
+// ---- 他現場で使用中の集合 ----
+function usedSiteNames(excludeId) {
+  return state.sites.filter(s=>s.id!==excludeId&&s.siteName).map(s=>s.siteName);
+}
+function usedStaffNames(excludeId) {
+  const set=new Set();
+  state.sites.filter(s=>s.id!==excludeId).forEach(s=>s.staff.forEach(e=>set.add(e.name)));
+  return set;
+}
+
+// =========================================
+// RENDER SITE LIST
+// =========================================
+function renderSiteList() {
+  const container = document.getElementById('siteList');
+  const hint = document.getElementById('noSiteHint');
+  if (state.sites.length===0) { container.innerHTML=''; hint.style.display='block'; return; }
+  hint.style.display='none';
+  container.innerHTML='';
+  state.sites.forEach((site,idx) => {
+    const div = document.createElement('div');
+    div.className='card'; div.id='card_'+site.id;
+    const title = [site.gencon, site.siteName].filter(Boolean).join(' / ') || '（未入力）';
+    const markLabel = site.mark ? ` ◎${site.mark}` : '';
+    div.innerHTML=`
+      <div class="card-header">
+        <div class="card-header-num">${idx+1}</div>
+        <div class="card-header-title">${esc(title)}${esc(markLabel)}</div>
+        <button class="btn-remove-card" onclick="removeSite('${site.id}')">🗑 現場削除</button>
+      </div>
+      <div class="card-body">
+
+        <div class="field">
+          <div class="field-label">🏢 ゼネコン・元請け</div>
+          <div class="chip-group" id="gencon_${site.id}"></div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">📍 現場名</div>
+          <div class="chip-group" id="sitename_${site.id}"></div>
+          <div class="inline-add" style="margin-top:7px;">
+            <input type="text" id="siteNameFree_${site.id}" placeholder="フリーテキストで追加">
+            <button class="btn-small" onclick="addFreeSiteName('${site.id}')">追加</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">🔵 現場マーク</div>
+          <div class="chip-group" id="mark_${site.id}"></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field">
+          <div class="field-label" style="display:flex;align-items:center;justify-content:space-between;">
+            <span>👷 スタッフ選択</span>
+            <span id="staffCount_${site.id}" style="font-size:12px;font-weight:900;color:var(--orange);background:#FFF3EE;padding:2px 10px;border-radius:10px;display:none;">0名</span>
+          </div>
+          <div class="chip-group" id="staffChips_${site.id}"></div>
+        </div>
+
+        <div id="staffRows_${site.id}"></div>
+
+        <div class="field" style="margin-top:10px">
+          <div class="field-label">＋ 単発・臨時スタッフ（手入力）</div>
+          <div class="free-staff-tags" id="freeTags_${site.id}"></div>
+          <div class="inline-add">
+            <input type="text" id="freeInput_${site.id}" placeholder="氏名を入力">
+            <button class="btn-small" onclick="addFreeStaff('${site.id}')">追加</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field">
+          <div class="field-label">👥 名前なし人員（役割＋人数）</div>
+          <div id="unnamedRows_${site.id}"></div>
+          <div class="inline-add" style="margin-top:7px">
+            <input type="text" id="unnamedRoleInput_${site.id}" placeholder="役割名（例：手元、鳶）">
+            <button class="btn-small" onclick="addUnnamed('${site.id}')">追加</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field">
+          <div class="field-label">🚜 車両</div>
+          <div class="chip-group" id="vehicle_${site.id}"></div>
+          <div class="inline-add">
+            <input type="text" id="vehicleInput_${site.id}" placeholder="その他（手入力）">
+            <button class="btn-small" onclick="addTempVehicle('${site.id}')">追加</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">📝 備考</div>
+          <textarea placeholder="注意事項など" oninput="updateField('${site.id}','notes',this.value)">${esc(site.notes)}</textarea>
+        </div>
+
+      </div>
+    `;
+    container.appendChild(div);
+    renderGenconChips(site);
+    renderSiteNameChips(site);
+    renderMarkChips(site);
+    renderStaffChips(site);
+    renderStaffRows(site);
+    renderFreeStaff(site);
+    renderUnnamed(site);
+    renderVehicleChips(site);
+  });
+}
+
+function updateField(siteId, field, val) {
+  const site=getSite(siteId); if(!site) return;
+  site[field]=val; saveAll();
+  const card=document.getElementById('card_'+siteId);
+  if(card){
+    const title=[site.gencon,site.siteName].filter(Boolean).join(' / ')||'（未入力）';
+    const markLabel=site.mark?` ◎${site.mark}`:'';
+    card.querySelector('.card-header-title').textContent=title+markLabel;
+  }
+}
+
+// ---- gencon chips ----
+function renderGenconChips(site) {
+  const c=document.getElementById('gencon_'+site.id); if(!c) return;
+  c.innerHTML='';
+  if(!masters.gencon.length){ c.innerHTML='<span style="font-size:12px;color:var(--gray)">管理画面で登録してください</span>'; return; }
+  masters.gencon.forEach(name=>{
+    const chip=document.createElement('div');
+    chip.className='chip'+(site.gencon===name?' active':'');
+    chip.textContent=name;
+    chip.onclick=()=>{ site.gencon=site.gencon===name?'':name; saveAll(); renderGenconChips(site); updateField(site.id,'gencon',site.gencon); };
+    c.appendChild(chip);
+  });
+}
+
+// ---- sitename chips ----
+function renderSiteNameChips(site) {
+  const c=document.getElementById('sitename_'+site.id); if(!c) return;
+  c.innerHTML='';
+  if(!masters.siteName.length){ c.innerHTML='<span style="font-size:12px;color:var(--gray)">管理画面で登録してください</span>'; return; }
+  const used=usedSiteNames(site.id);
+  masters.siteName.forEach(name=>{
+    const isActive=site.siteName===name;
+    const isUsed=!isActive&&used.includes(name);
+    const chip=document.createElement('div');
+    chip.className='chip'+(isActive?' active':'')+(isUsed?' used':'');
+    chip.textContent=name;
+    chip.onclick=()=>{
+      site.siteName=site.siteName===name?'':name; saveAll();
+      state.sites.forEach(s=>renderSiteNameChips(s));
+      updateField(site.id,'siteName',site.siteName);
+    };
+    c.appendChild(chip);
+  });
+}
+
+// ---- mark chips ----
+function renderMarkChips(site) {
+  const c=document.getElementById('mark_'+site.id); if(!c) return;
+  c.innerHTML='';
+  if(!masters.mark.length){ c.innerHTML='<span style="font-size:12px;color:var(--gray)">管理画面で登録してください</span>'; return; }
+  masters.mark.forEach(name=>{
+    const chip=document.createElement('div');
+    chip.className='chip'+(site.mark===name?' active':'');
+    chip.textContent=name;
+    chip.onclick=()=>{ site.mark=site.mark===name?'':name; saveAll(); renderMarkChips(site); updateField(site.id,'mark',site.mark); };
+    c.appendChild(chip);
+  });
+}
+
+// ---- staff chips (selection) ----
+function renderStaffChips(site) {
+  const c=document.getElementById('staffChips_'+site.id); if(!c) return;
+  c.innerHTML='';
+  if(!masters.staff.length){ c.innerHTML='<span style="font-size:12px;color:var(--gray)">管理画面でスタッフを登録してください</span>'; return; }
+  const used=usedStaffNames(site.id);
+  const offSet=new Set(state.holidayStaff);
+  masters.staff.forEach(s=>{
+    const isSelected=site.staff.some(e=>e.name===s.name);
+    const isUsed=!isSelected&&used.has(s.name);
+    const isOff=offSet.has(s.name);
+    const chip=document.createElement('div');
+    chip.className='staff-chip'+(isSelected?' active':'')+(isUsed?' used':'')+(isOff&&!isSelected?' off':'');
+    chip.innerHTML=`<span class="rbadge">${s.role}</span>${esc(s.name)}`;
+    if(isOff&&!isSelected) chip.title='本日休み';
+    chip.onclick=()=>{
+      const idx=site.staff.findIndex(e=>e.name===s.name);
+      if(idx>=0){ site.staff.splice(idx,1); }
+      else { site.staff.push({name:s.name, tools:[]}); }
+      saveAll();
+      state.sites.forEach(os=>renderStaffChips(os));
+      renderStaffRows(site);
+    };
+    c.appendChild(chip);
+  });
+  // カウントバッジ更新
+  const countEl=document.getElementById('staffCount_'+site.id);
+  if(countEl){
+    const total=site.staff.length + site.freeStaff.length;
+    countEl.textContent=total+'名';
+    countEl.style.display=total>0?'inline-block':'none';
+  }
+}
+
+// ---- staff rows (tool assignment) ----
+function renderStaffRows(site) {
+  const c=document.getElementById('staffRows_'+site.id); if(!c) return;
+  if(!site.staff.length){ c.innerHTML=''; return; }
+  c.innerHTML='';
+  const list=document.createElement('div'); list.className='selected-staff-list';
+  site.staff.forEach(entry=>{
+    const masterEntry=masters.staff.find(s=>s.name===entry.name)||{role:''};
+    const row=document.createElement('div'); row.className='staff-row-item';
+    // Name label
+    const nameDiv=document.createElement('div'); nameDiv.className='staff-row-name';
+    nameDiv.innerHTML=`<span class="rbadge">${masterEntry.role}</span>${esc(entry.name)}`;
+    row.appendChild(nameDiv);
+    // Tool chips with qty
+    const toolDiv=document.createElement('div'); toolDiv.className='staff-tool-chips';
+    masters.tool.forEach(toolName=>{
+      const toolEntry=entry.tools.find(t=>t.name===toolName);
+      const isActive=!!toolEntry;
+      const qty=toolEntry?toolEntry.qty:1;
+
+      const wrap=document.createElement('div');
+      wrap.style.cssText='display:flex;align-items:center;gap:0;';
+
+      const tc=document.createElement('div');
+      tc.className='tool-mini-chip'+(isActive?' active':'');
+      tc.textContent=toolName;
+      tc.onclick=()=>{
+        const ti=entry.tools.findIndex(t=>t.name===toolName);
+        if(ti>=0) entry.tools.splice(ti,1); else entry.tools.push({name:toolName,qty:1});
+        saveAll(); renderStaffRows(site);
+      };
+      wrap.appendChild(tc);
+
+      if(isActive){
+        const qtyWrap=document.createElement('div');
+        qtyWrap.style.cssText='display:flex;align-items:center;background:#1C3A5C;border-radius:0 12px 12px 0;margin-left:-4px;padding:0 2px;';
+        const btnM=document.createElement('button');
+        btnM.textContent='－'; btnM.style.cssText='border:none;background:transparent;color:#aac;font-size:11px;padding:2px 4px;cursor:pointer;font-weight:900;line-height:1;';
+        btnM.onclick=(e)=>{ e.stopPropagation(); const t=entry.tools.find(t=>t.name===toolName); if(t){ t.qty=Math.max(1,t.qty-1); saveAll(); renderStaffRows(site); } };
+        const qtyNum=document.createElement('span');
+        qtyNum.textContent=qty; qtyNum.style.cssText='color:#fff;font-size:12px;font-weight:900;min-width:14px;text-align:center;';
+        const btnP=document.createElement('button');
+        btnP.textContent='＋'; btnP.style.cssText='border:none;background:transparent;color:#aac;font-size:11px;padding:2px 4px;cursor:pointer;font-weight:900;line-height:1;';
+        btnP.onclick=(e)=>{ e.stopPropagation(); const t=entry.tools.find(t=>t.name===toolName); if(t){ t.qty+=1; saveAll(); renderStaffRows(site); } };
+        qtyWrap.appendChild(btnM); qtyWrap.appendChild(qtyNum); qtyWrap.appendChild(btnP);
+        wrap.appendChild(qtyWrap);
+      }
+      toolDiv.appendChild(wrap);
+    });
+    row.appendChild(toolDiv);
+    list.appendChild(row);
+  });
+  c.appendChild(list);
+}
+
+// ---- free staff ----
+function renderFreeStaff(site) {
+  const c=document.getElementById('freeTags_'+site.id); if(!c) return;
+  c.innerHTML='';
+  site.freeStaff.forEach((f,i)=>{
+    const tag=document.createElement('div'); tag.className='free-tag';
+    tag.innerHTML=`${esc(f.name)} <button class="x" onclick="removeFreeStaff('${site.id}',${i})">✕</button>`;
+    c.appendChild(tag);
+  });
+  // カウントバッジ更新
+  const countEl=document.getElementById('staffCount_'+site.id);
+  if(countEl){
+    const total=site.staff.length + site.freeStaff.length;
+    countEl.textContent=total+'名';
+    countEl.style.display=total>0?'inline-block':'none';
+  }
+}
+function addFreeStaff(siteId) {
+  const inp=document.getElementById('freeInput_'+siteId);
+  const val=inp.value.trim(); if(!val) return;
+  const site=getSite(siteId); if(!site) return;
+  site.freeStaff.push({name:val});
+  saveAll(); renderFreeStaff(site); inp.value='';
+}
+function removeFreeStaff(siteId,idx) {
+  const site=getSite(siteId); if(!site) return;
+  site.freeStaff.splice(idx,1); saveAll(); renderFreeStaff(site);
+}
+
+// ---- unnamed workers ----
+function renderUnnamed(site) {
+  const c=document.getElementById('unnamedRows_'+site.id); if(!c) return;
+  c.innerHTML='';
+  if(!site.unnamed.length){ c.innerHTML='<span style="font-size:12px;color:var(--gray)">役割＋人数を追加できます</span>'; return; }
+  const list=document.createElement('div'); list.className='unnamed-list';
+  site.unnamed.forEach((u,i)=>{
+    const row=document.createElement('div'); row.className='unnamed-row';
+    const label=document.createElement('div');
+    label.style.cssText='font-size:13px;font-weight:700;color:var(--dark);min-width:60px;';
+    label.textContent=u.role;
+    const ctrl=document.createElement('div'); ctrl.className='count-ctrl';
+    ctrl.innerHTML=`
+      <button class="count-btn" onclick="changeUnnamed('${site.id}',${i},-1)">−</button>
+      <div class="count-val">${u.count}</div>
+      <button class="count-btn" onclick="changeUnnamed('${site.id}',${i},1)">＋</button>
+    `;
+    const del=document.createElement('button');
+    del.className='btn-del'; del.textContent='✕';
+    del.style.marginLeft='4px';
+    del.onclick=()=>{ site.unnamed.splice(i,1); saveAll(); renderUnnamed(site); };
+    row.appendChild(label); row.appendChild(ctrl); row.appendChild(del);
+    list.appendChild(row);
+  });
+  c.appendChild(list);
+}
+function addUnnamed(siteId) {
+  const inp=document.getElementById('unnamedRoleInput_'+siteId);
+  const val=inp.value.trim(); if(!val) return;
+  const site=getSite(siteId); if(!site) return;
+  site.unnamed.push({role:val, count:1});
+  saveAll(); renderUnnamed(site); inp.value='';
+}
+function changeUnnamed(siteId,idx,delta) {
+  const site=getSite(siteId); if(!site) return;
+  site.unnamed[idx].count=Math.max(1,site.unnamed[idx].count+delta);
+  saveAll(); renderUnnamed(site);
+}
+
+// ---- vehicle chips ----
+function renderVehicleChips(site) {
+  const c=document.getElementById('vehicle_'+site.id); if(!c) return;
+  c.innerHTML='';
+  masters.vehicle.forEach(name=>{
+    const chip=document.createElement('div');
+    chip.className='vehicle-chip'+(site.vehicle.includes(name)?' active':'');
+    chip.textContent=name;
+    chip.onclick=()=>{
+      const i=site.vehicle.indexOf(name);
+      if(i>=0) site.vehicle.splice(i,1); else site.vehicle.push(name);
+      saveAll(); renderVehicleChips(site);
+    };
+    c.appendChild(chip);
+  });
+}
+function addTempVehicle(siteId) {
+  const inp=document.getElementById('vehicleInput_'+siteId);
+  const val=inp.value.trim(); if(!val) return;
+  if(!masters.vehicle.includes(val)) { masters.vehicle.push(val); saveAll(); }
+  const site=getSite(siteId); if(!site) return;
+  if(!site.vehicle.includes(val)) { site.vehicle.push(val); saveAll(); renderVehicleChips(site); }
+  inp.value='';
+}
+
+// ---- holiday chips ----
+function renderHolidayChips() {
+  const c=document.getElementById('holidayChips'); if(!c) return;
+  c.innerHTML='';
+  if(!masters.staff.length){ c.innerHTML='<span style="font-size:12px;color:var(--gray)">管理画面でスタッフを登録してください</span>'; return; }
+  masters.staff.forEach(s=>{
+    const isOff=state.holidayStaff.includes(s.name);
+    const chip=document.createElement('div');
+    chip.className='holiday-chip'+(isOff?' active':'');
+    chip.textContent=s.name;
+    chip.onclick=()=>{
+      const i=state.holidayStaff.indexOf(s.name);
+      if(i>=0) state.holidayStaff.splice(i,1); else state.holidayStaff.push(s.name);
+      saveAll(); renderHolidayChips();
+      state.sites.forEach(site=>renderStaffChips(site));
+    };
+    c.appendChild(chip);
+  });
+}
+
+// refresh helpers
+function refreshAllStaffChips() { state.sites.forEach(s=>{ renderStaffChips(s); renderStaffRows(s); }); renderHolidayChips(); }
+function refreshAllSiteNameChips() { state.sites.forEach(s=>renderSiteNameChips(s)); }
+
+// =========================================
+// CONFIRM PAGE
+// =========================================
+function renderConfirm() {
+  document.getElementById('confirmDate').textContent = formatDate(state.workDate) || '作業日未設定';
+
+  // off staff
+  const offEl=document.getElementById('confirmOff');
+  if(state.holidayStaff.length){
+    offEl.style.display='block';
+    offEl.innerHTML=`<strong>🏖 本日休み：</strong>${state.holidayStaff.map(n=>esc(n)).join('　')}`;
+  } else { offEl.style.display='none'; }
+
+  const list=document.getElementById('confirmList');
+  const hint=document.getElementById('noConfirmHint');
+  const sendBtn=document.getElementById('btnSend');
+
+  if(!state.sites.length){ list.innerHTML=''; hint.style.display='block'; sendBtn.style.display='none'; return; }
+  hint.style.display='none'; sendBtn.style.display='block';
+  list.innerHTML='';
+
+  state.sites.forEach((site,idx)=>{
+    const card=document.createElement('div'); card.className='confirm-card';
+    const title=site.siteName||'（現場名未入力）';
+    const sub=site.gencon||'';
+    const markStr=site.mark?` ◎${site.mark}`:'';
+
+    // staff summary
+    let staffLines='';
+    site.staff.forEach(e=>{
+      const toolStr=e.tools.length?`　[${e.tools.map(t=>t.qty>1?`${t.name}×${t.qty}`:t.name).join('・')}]`:'';
+      staffLines+=`<div class="c-staff-item">${esc(e.name)}${toolStr?`<span class="tools">${esc(toolStr)}</span>`:''}</div>`;
+    });
+    site.freeStaff.forEach(f=>{ staffLines+=`<div class="c-staff-item">${esc(f.name)}（臨時）</div>`; });
+    site.unnamed.forEach(u=>{ staffLines+=`<div class="c-staff-item">${esc(u.role)} ${u.count}名</div>`; });
+    if(!staffLines) staffLines='<span style="color:var(--gray)">未設定</span>';
+
+    const vehicleStr=site.vehicle.length?site.vehicle.join('、'):'—';
+
+    card.innerHTML=`
+      <div class="confirm-card-header">
+        <div class="num">${idx+1}</div>
+        <div class="nm">${esc(title)}${esc(markStr)}</div>
+        <div class="gn">${esc(sub)}</div>
+      </div>
+      <div class="confirm-body">
+        <div class="c-row"><div class="c-key">👷 人員</div><div class="c-val"><div class="c-staff-list">${staffLines}</div></div></div>
+        <div class="c-row"><div class="c-key">🚜 車両</div><div class="c-val">${esc(vehicleStr)}</div></div>
+        ${site.notes?`<div class="c-row"><div class="c-key">📝 備考</div><div class="c-val">${esc(site.notes)}</div></div>`:''}
+      </div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+// =========================================
+// LINE MESSAGE
+// =========================================
+function buildMessage() {
+  const date=formatDate(state.workDate);
+  let msg='━━━━━━━━━━━━━━━━\n';
+  msg+='🏗 翌日の現場配置　ご確認ください\n';
+  msg+='━━━━━━━━━━━━━━━━\n';
+  if(date) msg+=`📅 ${date}\n`;
+  if(state.holidayStaff.length) msg+=`🏖 休み：${state.holidayStaff.join('、')}\n`;
+
+  state.sites.forEach((site,idx)=>{
+    msg+=`\n【現場${idx+1}】${site.siteName||''}`;
+    if(site.gencon) msg+=`（${site.gencon}）`;
+    if(site.mark) msg+=` ◎${site.mark}`;
+    msg+='\n──────────────\n';
+
+    // named staff
+    if(site.staff.length){
+      msg+='👷 ';
+      msg+=site.staff.map(e=>{
+        const toolStr=e.tools.length?`（${e.tools.map(t=>t.qty>1?`${t.name}×${t.qty}`:t.name).join('・')}）`:'';
+        return `${e.name}${toolStr}`;
+      }).join('　');
+      msg+='\n';
+    }
+    // free staff
+    site.freeStaff.forEach(f=>{ msg+=`　${f.name}（臨時）\n`; });
+    // unnamed
+    site.unnamed.forEach(u=>{ msg+=`　${u.role} ${u.count}名\n`; });
+
+    if(site.vehicle.length) msg+=`🚜 ${site.vehicle.join('、')}\n`;
+    if(site.notes) msg+=`📝 ${site.notes}\n`;
+  });
+
+  msg+='\n━━━━━━━━━━━━━━━━\n';
+  msg+='✅ 確認できた方は\n「確認しました」と返信ください！';
+  return msg;
+}
+
+function openModal() {
+  document.getElementById('outputText').textContent=buildMessage();
+  document.getElementById('copyBtn').textContent='コピーする → LINEに貼り付け';
+  document.getElementById('copyBtn').classList.remove('done');
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+function closeModalOut(e) { if(e.target===document.getElementById('modalOverlay')) closeModal(); }
+
+function doCopy() {
+  const text=document.getElementById('outputText').textContent;
+  const btn=document.getElementById('copyBtn');
+  const ok=()=>{ btn.textContent='✅ コピーしました！'; btn.classList.add('done'); setTimeout(()=>{ btn.textContent='コピーする → LINEに貼り付け'; btn.classList.remove('done'); },3000); };
+  if(navigator.clipboard) navigator.clipboard.writeText(text).then(ok).catch(()=>fbCopy(text,ok));
+  else fbCopy(text,ok);
+}
+function fbCopy(text,cb) {
+  const el=document.createElement('textarea');
+  el.value=text; el.style.cssText='position:fixed;opacity:0;';
+  document.body.appendChild(el); el.focus(); el.select();
+  try{document.execCommand('copy');cb();}catch(e){}
+  document.body.removeChild(el);
+}
+
+// =========================================
+// ADMIN
+// =========================================
+function renderAdmin() {
+  renderAdmList('admStaffList', masters.staff, removeStaffM,
+    item=>`<span class="adm-badge ${item.role}">${item.role}</span>${esc(item.name)}`);
+  renderAdmSimple('admGenconList', masters.gencon, removeGenconM);
+  renderAdmSimple('admSiteNameList', masters.siteName, removeSiteNameM);
+  renderAdmSimple('admMarkList', masters.mark, removeMarkM);
+  renderAdmSimple('admToolList', masters.tool, removeToolM);
+  renderAdmSimple('admVehicleList', masters.vehicle, removeVehicleM);
+}
+
+function renderAdmList(listId, items, removeFn, renderItem) {
+  const ul=document.getElementById(listId); ul.innerHTML='';
+  if(!items.length){ ul.innerHTML='<li class="empty-hint">まだ登録がありません</li>'; return; }
+  items.forEach((item,i)=>{
+    const li=document.createElement('li'); li.className='adm-item';
+    li.innerHTML=`<div class="adm-item-name">${renderItem(item)}</div><button class="btn-del" onclick="${removeFn.name}(${i})">✕</button>`;
+    ul.appendChild(li);
+  });
+}
+function renderAdmSimple(listId, items, removeFn) {
+  renderAdmList(listId, items, removeFn, item=>esc(item));
+}
+
+function addStaffM() {
+  const name=document.getElementById('newStaffName').value.trim();
+  const role=document.getElementById('newStaffRole').value;
+  if(!name) return;
+  masters.staff.push({name,role}); saveAll();
+  document.getElementById('newStaffName').value='';
+  renderAdmin(); refreshAllStaffChips();
+}
+function removeStaffM(idx) {
+  const name=masters.staff[idx].name; masters.staff.splice(idx,1);
+  state.sites.forEach(s=>{ s.staff=s.staff.filter(e=>e.name!==name); });
+  state.holidayStaff=state.holidayStaff.filter(n=>n!==name);
+  saveAll(); renderAdmin(); refreshAllStaffChips();
+}
+
+function addGenconM() {
+  const val=document.getElementById('newGencon').value.trim();
+  if(!val||masters.gencon.includes(val)) return;
+  masters.gencon.push(val); saveAll();
+  document.getElementById('newGencon').value='';
+  renderAdmin(); state.sites.forEach(s=>renderGenconChips(s));
+}
+function removeGenconM(idx) {
+  const name=masters.gencon[idx]; masters.gencon.splice(idx,1);
+  state.sites.forEach(s=>{ if(s.gencon===name) s.gencon=''; });
+  saveAll(); renderAdmin(); state.sites.forEach(s=>renderGenconChips(s));
+}
+
+// ---- free site name input per card ----
+function addFreeSiteName(siteId) {
+  const inp = document.getElementById('siteNameFree_' + siteId);
+  const val = inp.value.trim();
+  if (!val) return;
+  // マスターに未登録なら追加
+  if (!masters.siteName.includes(val)) {
+    masters.siteName.push(val);
+  }
+  const site = getSite(siteId);
+  if (site) {
+    site.siteName = val;
+    saveAll();
+    state.sites.forEach(s => renderSiteNameChips(s));
+    updateField(siteId, 'siteName', val);
+  }
+  inp.value = '';
+}
+
+function addSiteNameM() {
+  const val=document.getElementById('newSiteName').value.trim();
+  if(!val||masters.siteName.includes(val)) return;
+  masters.siteName.push(val); saveAll();
+  document.getElementById('newSiteName').value='';
+  renderAdmin(); refreshAllSiteNameChips();
+}
+function removeSiteNameM(idx) {
+  const name=masters.siteName[idx]; masters.siteName.splice(idx,1);
+  state.sites.forEach(s=>{ if(s.siteName===name) s.siteName=''; });
+  saveAll(); renderAdmin(); refreshAllSiteNameChips();
+}
+
+function addMarkM() {
+  const val=document.getElementById('newMark').value.trim();
+  if(!val||masters.mark.includes(val)) return;
+  masters.mark.push(val); saveAll();
+  document.getElementById('newMark').value='';
+  renderAdmin(); state.sites.forEach(s=>renderMarkChips(s));
+}
+function removeMarkM(idx) {
+  const name=masters.mark[idx]; masters.mark.splice(idx,1);
+  state.sites.forEach(s=>{ if(s.mark===name) s.mark=''; });
+  saveAll(); renderAdmin(); state.sites.forEach(s=>renderMarkChips(s));
+}
+
+function addToolM() {
+  const val=document.getElementById('newTool').value.trim();
+  if(!val||masters.tool.includes(val)) return;
+  masters.tool.push(val); saveAll();
+  document.getElementById('newTool').value='';
+  renderAdmin(); state.sites.forEach(s=>renderStaffRows(s));
+}
+function removeToolM(idx) {
+  const name=masters.tool[idx]; masters.tool.splice(idx,1);
+  state.sites.forEach(s=>s.staff.forEach(e=>{ e.tools=e.tools.filter(t=>t.name!==name); }));
+  saveAll(); renderAdmin(); state.sites.forEach(s=>renderStaffRows(s));
+}
+
+function addVehicleM() {
+  const val=document.getElementById('newVehicle').value.trim();
+  if(!val||masters.vehicle.includes(val)) return;
+  masters.vehicle.push(val); saveAll();
+  document.getElementById('newVehicle').value='';
+  renderAdmin(); state.sites.forEach(s=>renderVehicleChips(s));
+}
+function removeVehicleM(idx) {
+  const name=masters.vehicle[idx]; masters.vehicle.splice(idx,1);
+  state.sites.forEach(s=>{ s.vehicle=s.vehicle.filter(v=>v!==name); });
+  saveAll(); renderAdmin(); state.sites.forEach(s=>renderVehicleChips(s));
+}
+
+// =========================================
+// UTILS
+// =========================================
+function formatDate(str) {
+  if(!str) return '';
+  const d=new Date(str+'T00:00:00');
+  const days=['日','月','火','水','木','金','土'];
+  return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日（${days[d.getDay()]}）`;
+}
+function esc(str) {
+  if(!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// Enter keys
+[['newStaffName',addStaffM],['newGencon',addGenconM],['newSiteName',addSiteNameM],
+ ['newMark',addMarkM],['newTool',addToolM],['newVehicle',addVehicleM]
+].forEach(([id,fn])=>{
+  const el=document.getElementById(id);
+  if(el) el.addEventListener('keypress',e=>{ if(e.key==='Enter') fn(); });
+});
+
+// =========================================
+// INIT
+// =========================================
+(function init(){
+  loadAll();
+  const di=document.getElementById('workDate');
+  if(state.workDate){ di.value=state.workDate; }
+  else {
+    const t=new Date(); t.setDate(t.getDate()+1);
+    di.value=t.toISOString().split('T')[0];
+    state.workDate=di.value; saveAll();
+  }
+  siteCounter=state.sites.reduce((max,s)=>Math.max(max,parseInt(s.id.split('_')[1])||0),0);
+  renderSiteList();
+  renderHolidayChips();
+  // FAB初期表示（配置入力がデフォルト）
+  const fab=document.getElementById('fabAddSite');
+  if(fab) fab.classList.add('visible');
+  // ロゴ設定
+  const logoImg=document.getElementById('logoImg');
+  if(logoImg) logoImg.src=LOGO_B64;
+})();
+</script>
+</body>
+</html>
