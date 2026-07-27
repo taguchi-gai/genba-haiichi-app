@@ -58,6 +58,14 @@ html, body {
 }
 .nav-tab.active { background:var(--orange); color:#fff; }
 
+/* SYNC BANNER */
+.sync-banner {
+  position:fixed; top:52px; left:0; right:0; z-index:400;
+  background:var(--red); color:#fff; font-size:12px; font-weight:700;
+  text-align:center; padding:8px; display:none;
+}
+.sync-banner.show { display:block; }
+
 /* PAGE */
 .page { display:none; padding-top:60px; min-height:100vh; padding-bottom:48px; }
 .page.active { display:block; }
@@ -102,6 +110,23 @@ html, body {
   margin-bottom:6px; letter-spacing:.06em; text-transform:uppercase;
 }
 .divider { height:1px; background:var(--border); margin:13px 0; }
+.empty-hint-inline { font-size:12px; color:var(--gray); }
+
+/* SEARCH INPUT */
+.search-input {
+  width:100%; border:1.5px solid var(--border); border-radius:10px;
+  padding:9px 12px; font-family:inherit; font-size:13px;
+  color:var(--dark); background:var(--white); outline:none;
+}
+.search-input:focus { border-color:var(--orange); }
+
+/* TYPE BADGE (常/請) */
+.type-badge {
+  display:inline-block; font-size:10px; font-weight:900;
+  padding:1px 6px; border-radius:5px; color:#fff; vertical-align:middle;
+}
+.type-badge.jo { background:var(--red); }
+.type-badge.uke { background:var(--blue); }
 
 /* CHIPS */
 .chip-group { display:flex; flex-wrap:wrap; gap:7px; }
@@ -109,6 +134,7 @@ html, body {
   padding:7px 13px; border-radius:20px; border:1.5px solid var(--border);
   background:var(--white); font-family:inherit; font-size:13px; font-weight:500;
   color:var(--mid); cursor:pointer; transition:all .15s; user-select:none;
+  display:flex; align-items:center; gap:5px;
 }
 .chip.active { background:var(--dark); border-color:var(--dark); color:#fff; font-weight:700; }
 .chip.used { opacity:.28; cursor:not-allowed; pointer-events:none; }
@@ -154,19 +180,10 @@ html, body {
   background:#1C3A5C; border-color:#1C3A5C; color:#fff; font-weight:700;
 }
 
-/* UNNAMED WORKERS */
+/* OUTSOURCING */
+.outsourcing-card { background:var(--light); border-radius:10px; padding:9px 11px; margin-bottom:8px; }
 .unnamed-list { display:flex; flex-direction:column; gap:8px; margin-top:6px; }
-.unnamed-row {
-  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
-}
-.unnamed-role-chip {
-  padding:7px 12px; border-radius:20px; border:1.5px solid var(--border);
-  background:var(--white); font-size:13px; color:var(--mid);
-  cursor:pointer; user-select:none; transition:all .12s;
-}
-.unnamed-role-chip.active {
-  background:var(--yellow); border-color:var(--yellow); color:#fff; font-weight:700;
-}
+.unnamed-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
 .count-ctrl {
   display:flex; align-items:center; gap:0; border:1.5px solid var(--border);
   border-radius:10px; overflow:hidden; background:var(--white);
@@ -176,8 +193,10 @@ html, body {
   font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center;
   color:var(--orange); font-weight:900;
 }
-.count-val {
-  width:32px; text-align:center; font-size:15px; font-weight:700; color:var(--dark);
+.count-val { width:32px; text-align:center; font-size:15px; font-weight:700; color:var(--dark); }
+.outsourcing-toggle-btn {
+  margin-top:6px; background:none; border:none; color:var(--orange);
+  font-size:12px; font-weight:700; cursor:pointer; padding:2px 0; font-family:inherit;
 }
 
 /* VEHICLE */
@@ -266,23 +285,7 @@ textarea { resize:vertical; min-height:60px; line-height:1.6; }
 .btn-add-site:active { opacity:.8; }
 
 /* CIRCLE MARK */
-.circle-mark-row {
-  display:flex; align-items:center; gap:8px; margin-top:4px;
-}
-.circle-mark-chip {
-  padding:6px 14px; border-radius:20px; border:1.5px solid var(--border);
-  background:var(--white); font-size:13px; color:var(--mid);
-  cursor:pointer; transition:all .15s; user-select:none;
-}
-.circle-mark-chip.active {
-  background:var(--blue); border-color:var(--blue); color:#fff; font-weight:700;
-}
-.circle-input-small {
-  padding:7px 10px; border:1.5px solid var(--border); border-radius:8px;
-  font-family:inherit; font-size:13px; color:var(--dark); width:110px;
-  background:var(--white); outline:none;
-}
-.circle-input-small:focus { border-color:var(--orange); }
+.circle-mark-row { display:flex; align-items:center; gap:8px; margin-top:4px; }
 
 /* CONFIRM */
 .confirm-date {
@@ -306,7 +309,7 @@ textarea { resize:vertical; min-height:60px; line-height:1.6; }
   display:flex; align-items:center; justify-content:center;
   font-size:12px; font-weight:900; color:#fff; flex-shrink:0;
 }
-.confirm-card-header .nm { font-size:14px; font-weight:700; color:#fff; flex:1; }
+.confirm-card-header .nm { font-size:14px; font-weight:700; color:#fff; flex:1; display:flex; align-items:center; gap:6px; }
 .confirm-card-header .gn { font-size:12px; color:#aaa; }
 .confirm-body { padding:12px 14px; }
 .c-row { display:flex; gap:8px; margin-bottom:7px; align-items:flex-start; }
@@ -325,6 +328,11 @@ textarea { resize:vertical; min-height:60px; line-height:1.6; }
   box-shadow:0 4px 18px rgba(26,86,160,.35); margin:14px 0 6px;
 }
 .btn-send:active { transform:scale(.98); opacity:.9; }
+.btn-final {
+  width:100%; padding:14px; background:var(--dark); color:#fff;
+  border:none; border-radius:12px; font-family:inherit; font-size:14px;
+  font-weight:900; cursor:pointer; margin-top:8px;
+}
 
 /* MODAL */
 .modal-overlay {
@@ -389,7 +397,12 @@ textarea { resize:vertical; min-height:60px; line-height:1.6; }
 .btn-del {
   width:28px; height:28px; background:#FFE5E5; border:none;
   border-radius:7px; color:var(--red); font-size:13px;
-  cursor:pointer; display:flex; align-items:center; justify-content:center;
+  cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.btn-edit-mini {
+  padding:6px 9px; background:var(--light); border:none;
+  border-radius:7px; color:var(--mid); font-size:11px; font-weight:700;
+  cursor:pointer; flex-shrink:0; font-family:inherit;
 }
 .empty-hint { text-align:center; color:var(--gray); font-size:13px; padding:14px 0; }
 .adm-add-row { display:flex; gap:7px; margin-top:7px; flex-wrap:wrap; }
@@ -399,6 +412,24 @@ textarea { resize:vertical; min-height:60px; line-height:1.6; }
   font-family:inherit; font-size:13px; color:var(--dark);
   background:var(--white); outline:none; -webkit-appearance:none; cursor:pointer;
 }
+
+/* GENCON BLOCK (admin nested) */
+.gencon-block { background:var(--light); border-radius:12px; padding:12px; margin-bottom:10px; }
+.gencon-block-head { display:flex; align-items:center; gap:8px; }
+.gencon-block-name { flex:1; font-size:14px; font-weight:700; color:var(--dark); }
+.gencon-block-kana { font-size:11px; color:var(--gray); font-weight:400; }
+
+/* FINAL PAGE (当日確定版) */
+.final-back-row { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.final-date { font-size:16px; font-weight:900; color:var(--dark); }
+.final-gencon-head { font-size:13px; font-weight:900; color:var(--gray); margin:14px 0 6px; letter-spacing:.04em; }
+.final-site-card { margin-bottom:8px; }
+.final-site-header { cursor:pointer; }
+.diff-count-badge { font-size:11px; padding:2px 8px; border-radius:6px; background:var(--yellow); color:#fff; font-weight:700; white-space:nowrap; }
+.final-delta { font-size:12px; font-weight:900; white-space:nowrap; }
+.final-delta.down { color:var(--red); }
+.final-delta.up { color:var(--green); }
+.final-out-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap; }
 
 /* FLOATING ADD BUTTON */
 .fab {
@@ -441,6 +472,7 @@ textarea { resize:vertical; min-height:60px; line-height:1.6; }
     </div>
   </div>
 </div>
+<div class="sync-banner" id="syncBanner"></div>
 
 <!-- ========== INPUT PAGE ========== -->
 <div class="page active" id="page-input">
@@ -449,14 +481,14 @@ textarea { resize:vertical; min-height:60px; line-height:1.6; }
     <!-- 日付 -->
     <div class="date-bar">
       <label>📅 作業日</label>
-      <input type="date" id="workDate" oninput="saveState()">
+      <input type="date" id="workDate" onchange="onWorkDateChange()">
     </div>
 
     <!-- 休みスタッフ -->
     <div class="holiday-card">
       <div class="holiday-title">🏖 休みのスタッフ</div>
       <div class="holiday-chips" id="holidayChips">
-        <span style="font-size:12px;color:var(--gray)">管理画面でスタッフを登録してください</span>
+        <span class="empty-hint-inline">管理画面でスタッフを登録してください</span>
       </div>
     </div>
 
@@ -481,6 +513,20 @@ textarea { resize:vertical; min-height:60px; line-height:1.6; }
     <button class="btn-send" id="btnSend" onclick="openModal()" style="display:none">
       📋 LINEメッセージを作成する
     </button>
+    <button class="btn-final" onclick="openFinalDatePicker()">📅 当日確定版を作成する</button>
+  </div>
+</div>
+
+<!-- ========== FINAL (当日確定版) PAGE ========== -->
+<div class="page" id="page-final">
+  <div class="page-content">
+    <div class="final-back-row">
+      <button class="btn-small" onclick="backFromFinalPage()">← 戻る</button>
+      <div class="final-date" id="finalPageDate"></div>
+    </div>
+    <div id="finalNoDataHint" class="empty-hint" style="display:none;">この日の配置予定はまだ登録されていません</div>
+    <div id="finalAccordion"></div>
+    <button class="btn-send" id="btnFinalBuild" onclick="openFinalMessageModal()" style="display:none;">📋 当日確定版メッセージを作成</button>
   </div>
 </div>
 
@@ -506,23 +552,14 @@ textarea { resize:vertical; min-height:60px; line-height:1.6; }
     </div>
 
     <div class="adm-section">
-      <div class="adm-head"><div class="adm-head-title">🏢 ゼネコン・元請け登録</div></div>
+      <div class="adm-head"><div class="adm-head-title">🏢 ゼネコン・元請け／現場登録</div></div>
       <div class="adm-body">
-        <ul class="adm-list" id="admGenconList"></ul>
+        <div class="empty-hint-inline" style="margin-bottom:9px;">現場はゼネコン・元請けごとに登録します（常用／請負を指定）</div>
+        <div id="admGenconList"></div>
         <div class="adm-add-row">
-          <input type="text" id="newGencon" placeholder="ゼネコン・元請け名">
+          <input type="text" id="newGenconName" placeholder="ゼネコン・元請け名">
+          <input type="text" id="newGenconKana" placeholder="読み仮名（ひらがな）">
           <button class="btn-small" onclick="addGenconM()">追加</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="adm-section">
-      <div class="adm-head"><div class="adm-head-title">📍 現場名登録</div></div>
-      <div class="adm-body">
-        <ul class="adm-list" id="admSiteNameList"></ul>
-        <div class="adm-add-row">
-          <input type="text" id="newSiteName" placeholder="現場名">
-          <button class="btn-small" onclick="addSiteNameM()">追加</button>
         </div>
       </div>
     </div>
@@ -563,7 +600,7 @@ textarea { resize:vertical; min-height:60px; line-height:1.6; }
   </div>
 </div>
 
-<!-- ========== MODAL ========== -->
+<!-- ========== LINE MESSAGE MODAL ========== -->
 <div class="modal-overlay" id="modalOverlay" onclick="closeModalOut(event)">
   <div class="modal-box">
     <div class="modal-head">
@@ -580,41 +617,118 @@ textarea { resize:vertical; min-height:60px; line-height:1.6; }
   </div>
 </div>
 
+<!-- ========== FINAL DATE PICKER MODAL ========== -->
+<div class="modal-overlay" id="finalDateModalOverlay" onclick="closeFinalDateModalOut(event)">
+  <div class="modal-box" style="max-height:42vh;">
+    <div class="modal-head">
+      <h3>📅 当日確定版：日付を選択</h3>
+      <button class="modal-close" onclick="closeFinalDateModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="date" id="finalDateInput">
+    </div>
+    <div class="modal-foot">
+      <button class="btn-copy" onclick="loadFinalForDate()">この日の配置予定を開く</button>
+    </div>
+  </div>
+</div>
+
 <!-- FLOATING ADD SITE BUTTON -->
 <button class="fab" id="fabAddSite" onclick="addSite()">＋ 現場を追加</button>
 
 <script>
 const LOGO_B64 = "data:image/png;base64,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";
+
+// =========================================
+// CONFIG（Supabaseプロジェクト情報）
+// =========================================
+const SUPABASE_URL = 'https://rfxlwdqzccgerorhlmvg.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJmeGx3ZHF6Y2NnZXJvcmhsbXZnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxNjQ1MzksImV4cCI6MjEwMDc0MDUzOX0.IyCCGzZygZWmFTjD2xjTPuEuuF6gsDHe90rshZouN0Q';
+
+// =========================================
+// DB連携層（fetchでPostgREST APIを直接叩く）
+// =========================================
+async function dbReq(path, opts={}) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+    ...opts,
+    headers: {
+      'apikey': SUPABASE_ANON_KEY,
+      'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+      'Content-Type': 'application/json',
+      ...(opts.headers||{})
+    }
+  });
+  if (!res.ok) {
+    const t = await res.text().catch(()=>'');
+    throw new Error(`DB error ${res.status}: ${t}`);
+  }
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
+}
+function dbSelect(table, qs='select=*') { return dbReq(`${table}?${qs}`, {method:'GET'}); }
+function dbInsert(table, body) {
+  return dbReq(table, {method:'POST', headers:{'Prefer':'return=representation'}, body:JSON.stringify(body)});
+}
+function dbUpdate(table, qs, body) {
+  return dbReq(`${table}?${qs}`, {method:'PATCH', headers:{'Prefer':'return=representation'}, body:JSON.stringify(body)});
+}
+function dbUpsert(table, body, conflict) {
+  return dbReq(`${table}?on_conflict=${conflict}`, {method:'POST', headers:{'Prefer':'resolution=merge-duplicates,return=representation'}, body:JSON.stringify(body)});
+}
+function dbDelete(table, qs) { return dbReq(`${table}?${qs}`, {method:'DELETE'}); }
+
+function showSyncError(e) {
+  console.error(e);
+  const b=document.getElementById('syncBanner');
+  if(b){
+    b.textContent='⚠ 通信エラーが発生しました。しばらくしてからもう一度お試しください';
+    b.classList.add('show');
+    setTimeout(()=>b.classList.remove('show'), 5000);
+  }
+}
+
+// =========================================
+// かなユーティリティ（50音順・検索）
+// =========================================
+function toHiragana(str) {
+  if(!str) return '';
+  return String(str).replace(/[ァ-ヶ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+}
+function sortByKana(list) {
+  return [...list].sort((a,b) => toHiragana(a.kana||a.name||'').localeCompare(toHiragana(b.kana||b.name||''), 'ja'));
+}
+function filterByQuery(list, query) {
+  if(!query || !query.trim()) return list;
+  const q = toHiragana(query.trim());
+  const qRaw = query.trim();
+  return list.filter(item => toHiragana(item.kana||'').includes(q) || (item.name||'').includes(qRaw));
+}
+
 // =========================================
 // DATA
 // =========================================
 let state = { workDate:'', holidayStaff:[], sites:[] };
 let masters = {
-  staff: [],
-  gencon: [],
-  siteName: [],
-  mark: [],
-  tool: ['コンプレッサー','手元'],
-  vehicle: ['4tダンプ','2tダンプ','10tダンプ','ユニック','バックホウ（大）','バックホウ（小）','ミニショベル','解体重機（大）','解体重機（中）','クレーン車','高所作業車','散水車','軽車両','コンテナボックス']
+  staff: [],   // {id,name,role}
+  gencon: [],  // {id,name,kana}
+  site: [],    // {id,genconId,name,kana,workType}
+  mark: [],    // {id,name}
+  tool: [],    // {id,name}
+  vehicle: []  // {id,name}
 };
+let saveStateTimer = null;
 
-function saveAll() {
-  try {
-    localStorage.setItem('gapp_state', JSON.stringify(state));
-    localStorage.setItem('gapp_masters', JSON.stringify(masters));
-  } catch(e){}
+function queueSaveState() {
+  if(saveStateTimer) clearTimeout(saveStateTimer);
+  saveStateTimer = setTimeout(persistPlanPayload, 500);
 }
-function loadAll() {
+async function persistPlanPayload() {
+  if(!state.workDate) return;
+  const payload = { sites: state.sites, holidayStaff: state.holidayStaff };
   try {
-    const s = localStorage.getItem('gapp_state');
-    const m = localStorage.getItem('gapp_masters');
-    if (s) state = JSON.parse(s);
-    if (m) masters = {...masters, ...JSON.parse(m)};
-  } catch(e){}
-}
-function saveState() {
-  state.workDate = document.getElementById('workDate').value;
-  saveAll();
+    await dbUpsert('placement_records', [{ work_date: state.workDate, plan_payload: payload }], 'work_date');
+    localStorage.setItem('gapp_lastDate', state.workDate);
+  } catch(e){ showSyncError(e); }
 }
 
 // =========================================
@@ -625,8 +739,7 @@ function showPage(id) {
   document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
   document.getElementById('page-'+id).classList.add('active');
   const map={input:0,confirm:1,admin:2};
-  document.querySelectorAll('.nav-tab')[map[id]].classList.add('active');
-  // FAB: 配置入力ページのみ表示
+  if(map[id]!==undefined) document.querySelectorAll('.nav-tab')[map[id]].classList.add('active');
   const fab=document.getElementById('fabAddSite');
   if(fab) fab.classList.toggle('visible', id==='input');
   if(id==='confirm') renderConfirm();
@@ -642,29 +755,30 @@ function addSite() {
   if (state.sites.length >= 10) { alert('現場は最大10件です'); return; }
   const id = 'site_'+(++siteCounter);
   state.sites.push({
-    id, gencon:'', siteName:'', mark:'',
-    staff:[],      // [{name, tools:[{name,qty}]}]
-    freeStaff:[],  // [{name}]  ← 手入力スタッフ（道具なし）
-    unnamed:[],    // [{role, count}]
+    id, genconId:'', gencon:'', siteId:'', siteName:'', workType:'', mark:'',
+    staff:[],      // [{name, tools:[{name,qty}], attend:true}]
+    freeStaff:[],  // [{name, attend:true}]
+    outsourcing:[],// [{company, count, tools:[{name,qty}], vehicles:[]}]
     vehicle:[], notes:''
   });
-  saveAll();
+  queueSaveState();
   renderSiteList();
 }
 
 function removeSite(id) {
   state.sites = state.sites.filter(s=>s.id!==id);
-  saveAll();
+  queueSaveState();
   renderSiteList();
   refreshAllStaffChips();
-  refreshAllSiteNameChips();
+  refreshAllSiteChips();
 }
 
 function getSite(id) { return state.sites.find(s=>s.id===id); }
 
-// ---- 他現場で使用中の集合 ----
-function usedSiteNames(excludeId) {
-  return state.sites.filter(s=>s.id!==excludeId&&s.siteName).map(s=>s.siteName);
+function usedSiteIds(excludeId) {
+  const set=new Set();
+  state.sites.filter(s=>s.id!==excludeId && s.siteId).forEach(s=>set.add(s.siteId));
+  return set;
 }
 function usedStaffNames(excludeId) {
   const set=new Set();
@@ -686,26 +800,25 @@ function renderSiteList() {
     div.className='card'; div.id='card_'+site.id;
     const title = [site.gencon, site.siteName].filter(Boolean).join(' / ') || '（未入力）';
     const markLabel = site.mark ? ` ◎${site.mark}` : '';
+    const typeBadge = site.workType ? `<span class="type-badge ${site.workType==='常用'?'jo':'uke'}" style="font-size:9px;">${site.workType==='常用'?'常':'請'}</span>` : '';
     div.innerHTML=`
       <div class="card-header">
         <div class="card-header-num">${idx+1}</div>
-        <div class="card-header-title">${esc(title)}${esc(markLabel)}</div>
+        <div class="card-header-title">${esc(title+markLabel)} ${typeBadge}</div>
         <button class="btn-remove-card" onclick="removeSite('${site.id}')">🗑 現場削除</button>
       </div>
       <div class="card-body">
 
         <div class="field">
           <div class="field-label">🏢 ゼネコン・元請け</div>
-          <div class="chip-group" id="gencon_${site.id}"></div>
+          <input type="text" class="search-input" id="genconSearch_${site.id}" placeholder="🔍 名前・かなで検索" oninput="renderGenconChips(getSite('${site.id}'), this.value)">
+          <div class="chip-group" id="gencon_${site.id}" style="margin-top:7px;"></div>
         </div>
 
         <div class="field">
           <div class="field-label">📍 現場名</div>
-          <div class="chip-group" id="sitename_${site.id}"></div>
-          <div class="inline-add" style="margin-top:7px;">
-            <input type="text" id="siteNameFree_${site.id}" placeholder="フリーテキストで追加">
-            <button class="btn-small" onclick="addFreeSiteName('${site.id}')">追加</button>
-          </div>
+          <input type="text" class="search-input" id="siteSearch_${site.id}" placeholder="🔍 名前・かなで検索" oninput="renderSiteNameChips(getSite('${site.id}'), this.value)">
+          <div class="chip-group" id="sitename_${site.id}" style="margin-top:7px;"></div>
         </div>
 
         <div class="field">
@@ -737,11 +850,11 @@ function renderSiteList() {
         <div class="divider"></div>
 
         <div class="field">
-          <div class="field-label">👥 名前なし人員（役割＋人数）</div>
-          <div id="unnamedRows_${site.id}"></div>
+          <div class="field-label">🏗 外注（会社名＋人数）</div>
+          <div id="outsourcingRows_${site.id}"></div>
           <div class="inline-add" style="margin-top:7px">
-            <input type="text" id="unnamedRoleInput_${site.id}" placeholder="役割名（例：手元、鳶）">
-            <button class="btn-small" onclick="addUnnamed('${site.id}')">追加</button>
+            <input type="text" id="outsourcingCompanyInput_${site.id}" placeholder="会社名（例：A社）">
+            <button class="btn-small" onclick="addOutsourcing('${site.id}')">追加</button>
           </div>
         </div>
 
@@ -770,52 +883,75 @@ function renderSiteList() {
     renderStaffChips(site);
     renderStaffRows(site);
     renderFreeStaff(site);
-    renderUnnamed(site);
+    renderOutsourcing(site);
     renderVehicleChips(site);
   });
 }
 
 function updateField(siteId, field, val) {
   const site=getSite(siteId); if(!site) return;
-  site[field]=val; saveAll();
-  const card=document.getElementById('card_'+siteId);
+  site[field]=val; queueSaveState();
+  updateCardTitle(site);
+}
+function updateCardTitle(site) {
+  const card=document.getElementById('card_'+site.id);
   if(card){
     const title=[site.gencon,site.siteName].filter(Boolean).join(' / ')||'（未入力）';
     const markLabel=site.mark?` ◎${site.mark}`:'';
-    card.querySelector('.card-header-title').textContent=title+markLabel;
+    const typeBadge = site.workType ? ` <span class="type-badge ${site.workType==='常用'?'jo':'uke'}" style="font-size:9px;">${site.workType==='常用'?'常':'請'}</span>` : '';
+    card.querySelector('.card-header-title').innerHTML=esc(title+markLabel)+typeBadge;
   }
 }
 
-// ---- gencon chips ----
-function renderGenconChips(site) {
+// ---- gencon chips（検索＋50音順） ----
+function renderGenconChips(site, query='') {
   const c=document.getElementById('gencon_'+site.id); if(!c) return;
   c.innerHTML='';
-  if(!masters.gencon.length){ c.innerHTML='<span style="font-size:12px;color:var(--gray)">管理画面で登録してください</span>'; return; }
-  masters.gencon.forEach(name=>{
+  if(!masters.gencon.length){ c.innerHTML='<span class="empty-hint-inline">管理画面で登録してください</span>'; return; }
+  const list = sortByKana(filterByQuery(masters.gencon, query));
+  if(!list.length){ c.innerHTML='<span class="empty-hint-inline">該当するゼネコンがありません</span>'; return; }
+  list.forEach(g=>{
     const chip=document.createElement('div');
-    chip.className='chip'+(site.gencon===name?' active':'');
-    chip.textContent=name;
-    chip.onclick=()=>{ site.gencon=site.gencon===name?'':name; saveAll(); renderGenconChips(site); updateField(site.id,'gencon',site.gencon); };
+    chip.className='chip'+(site.genconId===g.id?' active':'');
+    chip.textContent=g.name;
+    chip.onclick=()=>{
+      if(site.genconId===g.id){
+        site.genconId=''; site.gencon=''; site.siteId=''; site.siteName=''; site.workType='';
+      } else {
+        site.genconId=g.id; site.gencon=g.name; site.siteId=''; site.siteName=''; site.workType='';
+      }
+      queueSaveState();
+      renderGenconChips(site, query);
+      renderSiteNameChips(site);
+      updateCardTitle(site);
+    };
     c.appendChild(chip);
   });
 }
 
-// ---- sitename chips ----
-function renderSiteNameChips(site) {
+// ---- sitename chips（ゼネコンに紐づく現場のみ・検索＋50音順＋常/請バッジ） ----
+function renderSiteNameChips(site, query='') {
   const c=document.getElementById('sitename_'+site.id); if(!c) return;
   c.innerHTML='';
-  if(!masters.siteName.length){ c.innerHTML='<span style="font-size:12px;color:var(--gray)">管理画面で登録してください</span>'; return; }
-  const used=usedSiteNames(site.id);
-  masters.siteName.forEach(name=>{
-    const isActive=site.siteName===name;
-    const isUsed=!isActive&&used.includes(name);
+  if(!site.genconId){ c.innerHTML='<span class="empty-hint-inline">先にゼネコン・元請けを選択してください</span>'; return; }
+  const candidates = masters.site.filter(s=>s.genconId===site.genconId);
+  if(!candidates.length){ c.innerHTML='<span class="empty-hint-inline">このゼネコンの現場が未登録です（管理画面で登録）</span>'; return; }
+  const list = sortByKana(filterByQuery(candidates, query));
+  if(!list.length){ c.innerHTML='<span class="empty-hint-inline">該当する現場がありません</span>'; return; }
+  const used = usedSiteIds(site.id);
+  list.forEach(s=>{
+    const isActive = site.siteId===s.id;
+    const isUsed = !isActive && used.has(s.id);
     const chip=document.createElement('div');
     chip.className='chip'+(isActive?' active':'')+(isUsed?' used':'');
-    chip.textContent=name;
+    chip.innerHTML=`${esc(s.name)}<span class="type-badge ${s.workType==='常用'?'jo':'uke'}">${s.workType==='常用'?'常':'請'}</span>`;
     chip.onclick=()=>{
-      site.siteName=site.siteName===name?'':name; saveAll();
-      state.sites.forEach(s=>renderSiteNameChips(s));
-      updateField(site.id,'siteName',site.siteName);
+      if(isUsed) return;
+      if(isActive){ site.siteId=''; site.siteName=''; site.workType=''; }
+      else { site.siteId=s.id; site.siteName=s.name; site.workType=s.workType; }
+      queueSaveState();
+      state.sites.forEach(os=>renderSiteNameChips(os));
+      updateCardTitle(site);
     };
     c.appendChild(chip);
   });
@@ -825,12 +961,12 @@ function renderSiteNameChips(site) {
 function renderMarkChips(site) {
   const c=document.getElementById('mark_'+site.id); if(!c) return;
   c.innerHTML='';
-  if(!masters.mark.length){ c.innerHTML='<span style="font-size:12px;color:var(--gray)">管理画面で登録してください</span>'; return; }
-  masters.mark.forEach(name=>{
+  if(!masters.mark.length){ c.innerHTML='<span class="empty-hint-inline">管理画面で登録してください</span>'; return; }
+  masters.mark.forEach(m=>{
     const chip=document.createElement('div');
-    chip.className='chip'+(site.mark===name?' active':'');
-    chip.textContent=name;
-    chip.onclick=()=>{ site.mark=site.mark===name?'':name; saveAll(); renderMarkChips(site); updateField(site.id,'mark',site.mark); };
+    chip.className='chip'+(site.mark===m.name?' active':'');
+    chip.textContent=m.name;
+    chip.onclick=()=>{ site.mark=site.mark===m.name?'':m.name; queueSaveState(); renderMarkChips(site); updateCardTitle(site); };
     c.appendChild(chip);
   });
 }
@@ -839,7 +975,7 @@ function renderMarkChips(site) {
 function renderStaffChips(site) {
   const c=document.getElementById('staffChips_'+site.id); if(!c) return;
   c.innerHTML='';
-  if(!masters.staff.length){ c.innerHTML='<span style="font-size:12px;color:var(--gray)">管理画面でスタッフを登録してください</span>'; return; }
+  if(!masters.staff.length){ c.innerHTML='<span class="empty-hint-inline">管理画面でスタッフを登録してください</span>'; return; }
   const used=usedStaffNames(site.id);
   const offSet=new Set(state.holidayStaff);
   masters.staff.forEach(s=>{
@@ -853,14 +989,13 @@ function renderStaffChips(site) {
     chip.onclick=()=>{
       const idx=site.staff.findIndex(e=>e.name===s.name);
       if(idx>=0){ site.staff.splice(idx,1); }
-      else { site.staff.push({name:s.name, tools:[]}); }
-      saveAll();
+      else { site.staff.push({name:s.name, tools:[], attend:true}); }
+      queueSaveState();
       state.sites.forEach(os=>renderStaffChips(os));
       renderStaffRows(site);
     };
     c.appendChild(chip);
   });
-  // カウントバッジ更新
   const countEl=document.getElementById('staffCount_'+site.id);
   if(countEl){
     const total=site.staff.length + site.freeStaff.length;
@@ -878,14 +1013,13 @@ function renderStaffRows(site) {
   site.staff.forEach(entry=>{
     const masterEntry=masters.staff.find(s=>s.name===entry.name)||{role:''};
     const row=document.createElement('div'); row.className='staff-row-item';
-    // Name label
     const nameDiv=document.createElement('div'); nameDiv.className='staff-row-name';
     nameDiv.innerHTML=`<span class="rbadge">${masterEntry.role}</span>${esc(entry.name)}`;
     row.appendChild(nameDiv);
-    // Tool chips with qty
     const toolDiv=document.createElement('div'); toolDiv.className='staff-tool-chips';
-    masters.tool.forEach(toolName=>{
-      const toolEntry=entry.tools.find(t=>t.name===toolName);
+    masters.tool.forEach(t=>{
+      const toolName=t.name;
+      const toolEntry=entry.tools.find(x=>x.name===toolName);
       const isActive=!!toolEntry;
       const qty=toolEntry?toolEntry.qty:1;
 
@@ -896,9 +1030,9 @@ function renderStaffRows(site) {
       tc.className='tool-mini-chip'+(isActive?' active':'');
       tc.textContent=toolName;
       tc.onclick=()=>{
-        const ti=entry.tools.findIndex(t=>t.name===toolName);
+        const ti=entry.tools.findIndex(x=>x.name===toolName);
         if(ti>=0) entry.tools.splice(ti,1); else entry.tools.push({name:toolName,qty:1});
-        saveAll(); renderStaffRows(site);
+        queueSaveState(); renderStaffRows(site);
       };
       wrap.appendChild(tc);
 
@@ -907,12 +1041,12 @@ function renderStaffRows(site) {
         qtyWrap.style.cssText='display:flex;align-items:center;background:#1C3A5C;border-radius:0 12px 12px 0;margin-left:-4px;padding:0 2px;';
         const btnM=document.createElement('button');
         btnM.textContent='－'; btnM.style.cssText='border:none;background:transparent;color:#aac;font-size:11px;padding:2px 4px;cursor:pointer;font-weight:900;line-height:1;';
-        btnM.onclick=(e)=>{ e.stopPropagation(); const t=entry.tools.find(t=>t.name===toolName); if(t){ t.qty=Math.max(1,t.qty-1); saveAll(); renderStaffRows(site); } };
+        btnM.onclick=(e)=>{ e.stopPropagation(); const tt=entry.tools.find(x=>x.name===toolName); if(tt){ tt.qty=Math.max(1,tt.qty-1); queueSaveState(); renderStaffRows(site); } };
         const qtyNum=document.createElement('span');
         qtyNum.textContent=qty; qtyNum.style.cssText='color:#fff;font-size:12px;font-weight:900;min-width:14px;text-align:center;';
         const btnP=document.createElement('button');
         btnP.textContent='＋'; btnP.style.cssText='border:none;background:transparent;color:#aac;font-size:11px;padding:2px 4px;cursor:pointer;font-weight:900;line-height:1;';
-        btnP.onclick=(e)=>{ e.stopPropagation(); const t=entry.tools.find(t=>t.name===toolName); if(t){ t.qty+=1; saveAll(); renderStaffRows(site); } };
+        btnP.onclick=(e)=>{ e.stopPropagation(); const tt=entry.tools.find(x=>x.name===toolName); if(tt){ tt.qty+=1; queueSaveState(); renderStaffRows(site); } };
         qtyWrap.appendChild(btnM); qtyWrap.appendChild(qtyNum); qtyWrap.appendChild(btnP);
         wrap.appendChild(qtyWrap);
       }
@@ -933,7 +1067,6 @@ function renderFreeStaff(site) {
     tag.innerHTML=`${esc(f.name)} <button class="x" onclick="removeFreeStaff('${site.id}',${i})">✕</button>`;
     c.appendChild(tag);
   });
-  // カウントバッジ更新
   const countEl=document.getElementById('staffCount_'+site.id);
   if(countEl){
     const total=site.staff.length + site.freeStaff.length;
@@ -945,75 +1078,133 @@ function addFreeStaff(siteId) {
   const inp=document.getElementById('freeInput_'+siteId);
   const val=inp.value.trim(); if(!val) return;
   const site=getSite(siteId); if(!site) return;
-  site.freeStaff.push({name:val});
-  saveAll(); renderFreeStaff(site); inp.value='';
+  site.freeStaff.push({name:val, attend:true});
+  queueSaveState(); renderFreeStaff(site); inp.value='';
 }
 function removeFreeStaff(siteId,idx) {
   const site=getSite(siteId); if(!site) return;
-  site.freeStaff.splice(idx,1); saveAll(); renderFreeStaff(site);
+  site.freeStaff.splice(idx,1); queueSaveState(); renderFreeStaff(site);
 }
 
-// ---- unnamed workers ----
-function renderUnnamed(site) {
-  const c=document.getElementById('unnamedRows_'+site.id); if(!c) return;
+// ---- outsourcing（外注：会社名＋人数＋道具/車両） ----
+function renderOutsourcing(site) {
+  const c=document.getElementById('outsourcingRows_'+site.id); if(!c) return;
   c.innerHTML='';
-  if(!site.unnamed.length){ c.innerHTML='<span style="font-size:12px;color:var(--gray)">役割＋人数を追加できます</span>'; return; }
+  if(!site.outsourcing.length){ c.innerHTML='<span class="empty-hint-inline">会社名＋人数を追加できます</span>'; return; }
   const list=document.createElement('div'); list.className='unnamed-list';
-  site.unnamed.forEach((u,i)=>{
-    const row=document.createElement('div'); row.className='unnamed-row';
+  site.outsourcing.forEach((o,i)=>{
+    const row=document.createElement('div'); row.className='outsourcing-card';
+    const head=document.createElement('div'); head.className='unnamed-row';
     const label=document.createElement('div');
-    label.style.cssText='font-size:13px;font-weight:700;color:var(--dark);min-width:60px;';
-    label.textContent=u.role;
+    label.style.cssText='font-size:13px;font-weight:700;color:var(--dark);flex:1;min-width:70px;';
+    label.textContent=o.company;
     const ctrl=document.createElement('div'); ctrl.className='count-ctrl';
     ctrl.innerHTML=`
-      <button class="count-btn" onclick="changeUnnamed('${site.id}',${i},-1)">−</button>
-      <div class="count-val">${u.count}</div>
-      <button class="count-btn" onclick="changeUnnamed('${site.id}',${i},1)">＋</button>
+      <button class="count-btn" onclick="changeOutsourcingCount('${site.id}',${i},-1)">−</button>
+      <div class="count-val">${o.count}</div>
+      <button class="count-btn" onclick="changeOutsourcingCount('${site.id}',${i},1)">＋</button>
     `;
-    const del=document.createElement('button');
-    del.className='btn-del'; del.textContent='✕';
-    del.style.marginLeft='4px';
-    del.onclick=()=>{ site.unnamed.splice(i,1); saveAll(); renderUnnamed(site); };
-    row.appendChild(label); row.appendChild(ctrl); row.appendChild(del);
+    const del=document.createElement('button'); del.className='btn-del'; del.textContent='✕'; del.style.marginLeft='4px';
+    del.onclick=()=>{ site.outsourcing.splice(i,1); queueSaveState(); renderOutsourcing(site); };
+    head.appendChild(label); head.appendChild(ctrl); head.appendChild(del);
+    row.appendChild(head);
+
+    const toggleBtn=document.createElement('button');
+    toggleBtn.className='outsourcing-toggle-btn';
+    toggleBtn.textContent = o._toolsOpen ? '▲ 道具・車両を閉じる' : '▼ 道具・車両を設定';
+    toggleBtn.onclick=()=>{ o._toolsOpen=!o._toolsOpen; renderOutsourcing(site); };
+    row.appendChild(toggleBtn);
+
+    if(o._toolsOpen){
+      const toolWrap=document.createElement('div'); toolWrap.style.cssText='margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;';
+      masters.tool.forEach(t=>{
+        const te=o.tools.find(x=>x.name===t.name);
+        const active=!!te; const qty=te?te.qty:1;
+        const wrap=document.createElement('div'); wrap.style.cssText='display:flex;align-items:center;';
+        const chip=document.createElement('div'); chip.className='tool-mini-chip'+(active?' active':'');
+        chip.textContent=t.name;
+        chip.onclick=()=>{
+          const ti=o.tools.findIndex(x=>x.name===t.name);
+          if(ti>=0) o.tools.splice(ti,1); else o.tools.push({name:t.name,qty:1});
+          queueSaveState(); renderOutsourcing(site);
+        };
+        wrap.appendChild(chip);
+        if(active){
+          const qtyWrap=document.createElement('div');
+          qtyWrap.style.cssText='display:flex;align-items:center;background:#1C3A5C;border-radius:0 12px 12px 0;margin-left:-4px;padding:0 2px;';
+          const bm=document.createElement('button'); bm.textContent='－'; bm.style.cssText='border:none;background:transparent;color:#aac;font-size:11px;padding:2px 4px;cursor:pointer;font-weight:900;';
+          bm.onclick=(e)=>{e.stopPropagation(); const tt=o.tools.find(x=>x.name===t.name); if(tt){tt.qty=Math.max(1,tt.qty-1); queueSaveState(); renderOutsourcing(site);}};
+          const qn=document.createElement('span'); qn.textContent=qty; qn.style.cssText='color:#fff;font-size:12px;font-weight:900;min-width:14px;text-align:center;';
+          const bp=document.createElement('button'); bp.textContent='＋'; bp.style.cssText='border:none;background:transparent;color:#aac;font-size:11px;padding:2px 4px;cursor:pointer;font-weight:900;';
+          bp.onclick=(e)=>{e.stopPropagation(); const tt=o.tools.find(x=>x.name===t.name); if(tt){tt.qty+=1; queueSaveState(); renderOutsourcing(site);}};
+          qtyWrap.appendChild(bm); qtyWrap.appendChild(qn); qtyWrap.appendChild(bp);
+          wrap.appendChild(qtyWrap);
+        }
+        toolWrap.appendChild(wrap);
+      });
+      row.appendChild(toolWrap);
+
+      const vehWrap=document.createElement('div'); vehWrap.style.cssText='margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;';
+      masters.vehicle.forEach(v=>{
+        const chip=document.createElement('div'); chip.className='vehicle-chip'+(o.vehicles.includes(v.name)?' active':'');
+        chip.textContent=v.name;
+        chip.onclick=()=>{
+          const vi=o.vehicles.indexOf(v.name);
+          if(vi>=0) o.vehicles.splice(vi,1); else o.vehicles.push(v.name);
+          queueSaveState(); renderOutsourcing(site);
+        };
+        vehWrap.appendChild(chip);
+      });
+      row.appendChild(vehWrap);
+    }
+
     list.appendChild(row);
   });
   c.appendChild(list);
 }
-function addUnnamed(siteId) {
-  const inp=document.getElementById('unnamedRoleInput_'+siteId);
+function addOutsourcing(siteId) {
+  const inp=document.getElementById('outsourcingCompanyInput_'+siteId);
   const val=inp.value.trim(); if(!val) return;
   const site=getSite(siteId); if(!site) return;
-  site.unnamed.push({role:val, count:1});
-  saveAll(); renderUnnamed(site); inp.value='';
+  site.outsourcing.push({company:val, count:1, tools:[], vehicles:[], _toolsOpen:false});
+  queueSaveState(); renderOutsourcing(site); inp.value='';
 }
-function changeUnnamed(siteId,idx,delta) {
+function changeOutsourcingCount(siteId,idx,delta) {
   const site=getSite(siteId); if(!site) return;
-  site.unnamed[idx].count=Math.max(1,site.unnamed[idx].count+delta);
-  saveAll(); renderUnnamed(site);
+  site.outsourcing[idx].count=Math.max(1,Math.min(99,site.outsourcing[idx].count+delta));
+  queueSaveState(); renderOutsourcing(site);
 }
 
 // ---- vehicle chips ----
 function renderVehicleChips(site) {
   const c=document.getElementById('vehicle_'+site.id); if(!c) return;
   c.innerHTML='';
-  masters.vehicle.forEach(name=>{
+  masters.vehicle.forEach(v=>{
     const chip=document.createElement('div');
-    chip.className='vehicle-chip'+(site.vehicle.includes(name)?' active':'');
-    chip.textContent=name;
+    chip.className='vehicle-chip'+(site.vehicle.includes(v.name)?' active':'');
+    chip.textContent=v.name;
     chip.onclick=()=>{
-      const i=site.vehicle.indexOf(name);
-      if(i>=0) site.vehicle.splice(i,1); else site.vehicle.push(name);
-      saveAll(); renderVehicleChips(site);
+      const i=site.vehicle.indexOf(v.name);
+      if(i>=0) site.vehicle.splice(i,1); else site.vehicle.push(v.name);
+      queueSaveState(); renderVehicleChips(site);
     };
     c.appendChild(chip);
   });
 }
-function addTempVehicle(siteId) {
+async function addTempVehicle(siteId) {
   const inp=document.getElementById('vehicleInput_'+siteId);
   const val=inp.value.trim(); if(!val) return;
-  if(!masters.vehicle.includes(val)) { masters.vehicle.push(val); saveAll(); }
   const site=getSite(siteId); if(!site) return;
-  if(!site.vehicle.includes(val)) { site.vehicle.push(val); saveAll(); renderVehicleChips(site); }
+  if(!masters.vehicle.some(v=>v.name===val)){
+    try {
+      const [row]=await dbInsert('vehicle_master',{name:val});
+      masters.vehicle.push({id:row.id,name:row.name});
+    } catch(e){ showSyncError(e); return; }
+  }
+  if(!site.vehicle.includes(val)){ site.vehicle.push(val); queueSaveState(); }
+  renderVehicleChips(site);
+  state.sites.forEach(s=>{ if(s.id!==siteId) renderVehicleChips(s); });
+  renderOutsourcing(site);
   inp.value='';
 }
 
@@ -1021,7 +1212,7 @@ function addTempVehicle(siteId) {
 function renderHolidayChips() {
   const c=document.getElementById('holidayChips'); if(!c) return;
   c.innerHTML='';
-  if(!masters.staff.length){ c.innerHTML='<span style="font-size:12px;color:var(--gray)">管理画面でスタッフを登録してください</span>'; return; }
+  if(!masters.staff.length){ c.innerHTML='<span class="empty-hint-inline">管理画面でスタッフを登録してください</span>'; return; }
   masters.staff.forEach(s=>{
     const isOff=state.holidayStaff.includes(s.name);
     const chip=document.createElement('div');
@@ -1030,7 +1221,7 @@ function renderHolidayChips() {
     chip.onclick=()=>{
       const i=state.holidayStaff.indexOf(s.name);
       if(i>=0) state.holidayStaff.splice(i,1); else state.holidayStaff.push(s.name);
-      saveAll(); renderHolidayChips();
+      queueSaveState(); renderHolidayChips();
       state.sites.forEach(site=>renderStaffChips(site));
     };
     c.appendChild(chip);
@@ -1039,7 +1230,30 @@ function renderHolidayChips() {
 
 // refresh helpers
 function refreshAllStaffChips() { state.sites.forEach(s=>{ renderStaffChips(s); renderStaffRows(s); }); renderHolidayChips(); }
-function refreshAllSiteNameChips() { state.sites.forEach(s=>renderSiteNameChips(s)); }
+function refreshAllSiteChips() { state.sites.forEach(s=>renderSiteNameChips(s)); }
+
+// =========================================
+// WORK DATE CHANGE（日付を変えたらその日のプランを読み込む）
+// =========================================
+async function onWorkDateChange() {
+  const newDate = document.getElementById('workDate').value;
+  if(!newDate) return;
+  state.workDate = newDate;
+  try {
+    const rows = await dbSelect('placement_records', `work_date=eq.${newDate}&select=*`);
+    if(rows && rows.length){
+      state.sites = rows[0].plan_payload.sites || [];
+      state.holidayStaff = rows[0].plan_payload.holidayStaff || [];
+    } else {
+      state.sites = [];
+      state.holidayStaff = [];
+    }
+    localStorage.setItem('gapp_lastDate', newDate);
+  } catch(e){ showSyncError(e); }
+  siteCounter = state.sites.reduce((max,s)=>Math.max(max,parseInt((s.id||'site_0').split('_')[1])||0),0);
+  renderSiteList();
+  renderHolidayChips();
+}
 
 // =========================================
 // CONFIRM PAGE
@@ -1047,7 +1261,6 @@ function refreshAllSiteNameChips() { state.sites.forEach(s=>renderSiteNameChips(
 function renderConfirm() {
   document.getElementById('confirmDate').textContent = formatDate(state.workDate) || '作業日未設定';
 
-  // off staff
   const offEl=document.getElementById('confirmOff');
   if(state.holidayStaff.length){
     offEl.style.display='block';
@@ -1067,15 +1280,19 @@ function renderConfirm() {
     const title=site.siteName||'（現場名未入力）';
     const sub=site.gencon||'';
     const markStr=site.mark?` ◎${site.mark}`:'';
+    const typeBadge=site.workType?`<span class="type-badge ${site.workType==='常用'?'jo':'uke'}">${site.workType==='常用'?'常':'請'}</span>`:'';
 
-    // staff summary
     let staffLines='';
     site.staff.forEach(e=>{
       const toolStr=e.tools.length?`　[${e.tools.map(t=>t.qty>1?`${t.name}×${t.qty}`:t.name).join('・')}]`:'';
       staffLines+=`<div class="c-staff-item">${esc(e.name)}${toolStr?`<span class="tools">${esc(toolStr)}</span>`:''}</div>`;
     });
     site.freeStaff.forEach(f=>{ staffLines+=`<div class="c-staff-item">${esc(f.name)}（臨時）</div>`; });
-    site.unnamed.forEach(u=>{ staffLines+=`<div class="c-staff-item">${esc(u.role)} ${u.count}名</div>`; });
+    site.outsourcing.forEach(o=>{
+      const toolStr=o.tools.length?`［${o.tools.map(t=>t.qty>1?`${t.name}×${t.qty}`:t.name).join('・')}］`:'';
+      const vehStr=o.vehicles.length?`［${o.vehicles.join('・')}］`:'';
+      staffLines+=`<div class="c-staff-item">${esc(o.company)} ${o.count}名${toolStr?`<span class="tools">${esc(toolStr)}</span>`:''}${vehStr?`<span class="tools">${esc(vehStr)}</span>`:''}</div>`;
+    });
     if(!staffLines) staffLines='<span style="color:var(--gray)">未設定</span>';
 
     const vehicleStr=site.vehicle.length?site.vehicle.join('、'):'—';
@@ -1083,7 +1300,7 @@ function renderConfirm() {
     card.innerHTML=`
       <div class="confirm-card-header">
         <div class="num">${idx+1}</div>
-        <div class="nm">${esc(title)}${esc(markStr)}</div>
+        <div class="nm">${esc(title+markStr)} ${typeBadge}</div>
         <div class="gn">${esc(sub)}</div>
       </div>
       <div class="confirm-body">
@@ -1111,9 +1328,9 @@ function buildMessage() {
     msg+=`\n【現場${idx+1}】${site.siteName||''}`;
     if(site.gencon) msg+=`（${site.gencon}）`;
     if(site.mark) msg+=` ◎${site.mark}`;
+    if(site.workType) msg+=` ◎${site.workType==='常用'?'常':'請'}`;
     msg+='\n──────────────\n';
 
-    // named staff
     if(site.staff.length){
       msg+='👷 ';
       msg+=site.staff.map(e=>{
@@ -1122,10 +1339,12 @@ function buildMessage() {
       }).join('　');
       msg+='\n';
     }
-    // free staff
     site.freeStaff.forEach(f=>{ msg+=`　${f.name}（臨時）\n`; });
-    // unnamed
-    site.unnamed.forEach(u=>{ msg+=`　${u.role} ${u.count}名\n`; });
+    site.outsourcing.forEach(o=>{
+      const toolStr=o.tools.length?`（${o.tools.map(t=>t.qty>1?`${t.name}×${t.qty}`:t.name).join('・')}）`:'';
+      const vehStr=o.vehicles.length?`（${o.vehicles.join('・')}）`:'';
+      msg+=`　${o.company} ${o.count}名${toolStr}${vehStr}\n`;
+    });
 
     if(site.vehicle.length) msg+=`🚜 ${site.vehicle.join('、')}\n`;
     if(site.notes) msg+=`📝 ${site.notes}\n`;
@@ -1161,13 +1380,248 @@ function fbCopy(text,cb) {
 }
 
 // =========================================
+// 当日確定版（FINAL VERSION）
+// =========================================
+let finalWorkingDate = null;
+let finalOriginal = null;
+let finalCurrent = null;
+let finalRecordId = null;
+
+function openFinalDatePicker() {
+  document.getElementById('finalDateInput').value = state.workDate;
+  document.getElementById('finalDateModalOverlay').classList.add('open');
+}
+function closeFinalDateModal() { document.getElementById('finalDateModalOverlay').classList.remove('open'); }
+function closeFinalDateModalOut(e) { if(e.target===document.getElementById('finalDateModalOverlay')) closeFinalDateModal(); }
+
+async function loadFinalForDate() {
+  const dateStr=document.getElementById('finalDateInput').value;
+  if(!dateStr) return;
+  try {
+    const rows = await dbSelect('placement_records', `work_date=eq.${dateStr}&select=*`);
+    showFinalPage(dateStr, rows && rows.length ? rows[0] : null);
+  } catch(e){ showSyncError(e); }
+}
+
+function showFinalPage(dateStr, record) {
+  closeFinalDateModal();
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-final').classList.add('active');
+  const fab=document.getElementById('fabAddSite'); if(fab) fab.classList.remove('visible');
+  renderFinalPage(dateStr, record);
+}
+function backFromFinalPage() {
+  document.getElementById('page-final').classList.remove('active');
+  showPage('confirm');
+}
+
+function renderFinalPage(dateStr, record) {
+  document.getElementById('finalPageDate').textContent = formatDate(dateStr);
+  finalWorkingDate = dateStr;
+  const hint=document.getElementById('finalNoDataHint');
+  const acc=document.getElementById('finalAccordion');
+  const btn=document.getElementById('btnFinalBuild');
+  if(!record){
+    hint.style.display='block'; acc.innerHTML=''; btn.style.display='none';
+    finalRecordId=null; finalOriginal=null; finalCurrent=null;
+    return;
+  }
+  hint.style.display='none'; btn.style.display='block';
+  finalRecordId = record.id;
+  finalOriginal = record.plan_payload;
+  finalCurrent = JSON.parse(JSON.stringify(record.final_payload || record.plan_payload));
+  finalCurrent.sites.forEach(s=>{
+    s.staff.forEach(e=>{ if(e.attend===undefined) e.attend=true; });
+    s.freeStaff.forEach(f=>{ if(f.attend===undefined) f.attend=true; });
+  });
+  finalOriginal.sites.forEach(s=>{
+    s.staff.forEach(e=>{ if(e.attend===undefined) e.attend=true; });
+    s.freeStaff.forEach(f=>{ if(f.attend===undefined) f.attend=true; });
+  });
+  renderFinalAccordion();
+}
+
+function computeSiteDiffCount(origSite, curSite) {
+  let n=0;
+  curSite.staff.forEach((e,i)=>{ const o=origSite.staff[i]; if(o && o.attend!==e.attend) n++; });
+  curSite.freeStaff.forEach((f,i)=>{ const o=origSite.freeStaff[i]; if(o && o.attend!==f.attend) n++; });
+  curSite.outsourcing.forEach((o2,i)=>{ const o=origSite.outsourcing[i]; if(o && o.count!==o2.count) n++; });
+  return n;
+}
+
+function renderFinalAccordion() {
+  const acc=document.getElementById('finalAccordion');
+  acc.innerHTML='';
+  if(!finalCurrent.sites.length){ acc.innerHTML='<div class="empty-hint">現場が登録されていません</div>'; return; }
+  const groups={};
+  finalCurrent.sites.forEach((s,idx)=>{
+    const key=s.gencon||'（ゼネコン未設定）';
+    if(!groups[key]) groups[key]=[];
+    groups[key].push(idx);
+  });
+  Object.keys(groups).sort((a,b)=>toHiragana(a).localeCompare(toHiragana(b),'ja')).forEach(genconName=>{
+    const genHead=document.createElement('div');
+    genHead.className='final-gencon-head';
+    genHead.textContent=`🏢 ${genconName}`;
+    acc.appendChild(genHead);
+    groups[genconName].forEach(idx=>{
+      const cur=finalCurrent.sites[idx];
+      const orig=finalOriginal.sites[idx];
+      const diffCount=computeSiteDiffCount(orig,cur);
+      const card=document.createElement('div'); card.className='card final-site-card';
+      const header=document.createElement('div'); header.className='card-header final-site-header';
+      header.innerHTML=`
+        <div class="card-header-title" style="display:flex;align-items:center;gap:6px;">
+          📍 ${esc(cur.siteName||'（未設定）')}
+          ${cur.workType?`<span class="type-badge ${cur.workType==='常用'?'jo':'uke'}">${cur.workType==='常用'?'常':'請'}</span>`:''}
+        </div>
+        ${diffCount>0?`<span class="diff-count-badge">変更${diffCount}件</span>`:''}
+        <span style="color:#fff;font-size:14px;">${cur._open?'▲':'▼'}</span>
+      `;
+      header.onclick=()=>{ cur._open=!cur._open; renderFinalAccordion(); };
+      card.appendChild(header);
+      if(cur._open){
+        const body=document.createElement('div'); body.className='card-body';
+        body.appendChild(buildFinalSiteBody(cur, orig));
+        card.appendChild(body);
+      }
+      acc.appendChild(card);
+    });
+  });
+}
+
+function buildFinalSiteBody(cur, orig) {
+  const wrap=document.createElement('div');
+
+  if(cur.staff.length || cur.freeStaff.length){
+    const label=document.createElement('div'); label.className='field-label'; label.textContent='👷 自社スタッフ（タップで出勤／欠勤を切替）';
+    wrap.appendChild(label);
+    const chipWrap=document.createElement('div'); chipWrap.className='chip-group'; chipWrap.style.marginBottom='10px';
+    cur.staff.forEach((e,i)=>{
+      const changed = orig.staff[i] && orig.staff[i].attend!==e.attend;
+      const chip=document.createElement('div');
+      chip.className='staff-chip'+(e.attend?' active':'');
+      if(!e.attend) chip.style.borderColor='var(--red)';
+      chip.innerHTML = `${esc(e.name)}（${e.attend?'出勤':'欠勤'}）${changed?' <b style="color:var(--red)">変更</b>':''}`;
+      chip.onclick=()=>{ e.attend=!e.attend; renderFinalAccordion(); };
+      chipWrap.appendChild(chip);
+    });
+    cur.freeStaff.forEach((f,i)=>{
+      const changed = orig.freeStaff[i] && orig.freeStaff[i].attend!==f.attend;
+      const chip=document.createElement('div');
+      chip.className='staff-chip'+(f.attend?' active':'');
+      if(!f.attend) chip.style.borderColor='var(--red)';
+      chip.innerHTML = `${esc(f.name)}（臨時・${f.attend?'出勤':'欠勤'}）${changed?' <b style="color:var(--red)">変更</b>':''}`;
+      chip.onclick=()=>{ f.attend=!f.attend; renderFinalAccordion(); };
+      chipWrap.appendChild(chip);
+    });
+    wrap.appendChild(chipWrap);
+  }
+
+  if(cur.outsourcing.length){
+    const label=document.createElement('div'); label.className='field-label'; label.textContent='🏗 外注人数';
+    wrap.appendChild(label);
+    cur.outsourcing.forEach((o,i)=>{
+      const origCount = orig.outsourcing[i] ? orig.outsourcing[i].count : o.count;
+      const row=document.createElement('div'); row.className='final-out-row';
+      const nameEl=document.createElement('div'); nameEl.style.cssText='font-size:13px;font-weight:700;flex:1;'; nameEl.textContent=o.company;
+      const sel=document.createElement('select'); sel.className='role-sel';
+      for(let n=0;n<=10;n++){ const opt=document.createElement('option'); opt.value=n; opt.textContent=n+'名'; if(n===o.count) opt.selected=true; sel.appendChild(opt); }
+      sel.onchange=()=>{ o.count=parseInt(sel.value); renderFinalAccordion(); };
+      row.appendChild(nameEl); row.appendChild(sel);
+      if(o.count!==origCount){
+        const delta=o.count-origCount;
+        const badge=document.createElement('span');
+        badge.className='final-delta '+(delta<0?'down':'up');
+        badge.textContent=`${origCount}→${o.count}（${delta>0?'+':''}${delta}）`;
+        row.appendChild(badge);
+      }
+      wrap.appendChild(row);
+    });
+  }
+  if(!cur.staff.length && !cur.freeStaff.length && !cur.outsourcing.length){
+    wrap.innerHTML='<div class="empty-hint">この現場には人員が登録されていません</div>';
+  }
+  return wrap;
+}
+
+async function saveFinalVersion() {
+  try {
+    await dbUpdate('placement_records', `id=eq.${finalRecordId}`, {
+      final_payload: finalCurrent,
+      final_confirmed_at: new Date().toISOString()
+    });
+    await logFinalChanges();
+  } catch(e){ showSyncError(e); }
+}
+
+async function logFinalChanges() {
+  const rows=[];
+  finalCurrent.sites.forEach((cur,idx)=>{
+    const orig=finalOriginal.sites[idx];
+    const siteLabel=`${cur.gencon||''}／${cur.siteName||''}`;
+    cur.staff.forEach((e,i)=>{
+      if(orig.staff[i] && orig.staff[i].attend!==e.attend){
+        rows.push({work_date:finalWorkingDate, site_label:siteLabel, item_type:'staff', item_label:e.name, before_value:orig.staff[i].attend?'出勤':'欠勤', after_value:e.attend?'出勤':'欠勤'});
+      }
+    });
+    cur.freeStaff.forEach((f,i)=>{
+      if(orig.freeStaff[i] && orig.freeStaff[i].attend!==f.attend){
+        rows.push({work_date:finalWorkingDate, site_label:siteLabel, item_type:'staff', item_label:f.name, before_value:orig.freeStaff[i].attend?'出勤':'欠勤', after_value:f.attend?'出勤':'欠勤'});
+      }
+    });
+    cur.outsourcing.forEach((o,i)=>{
+      if(orig.outsourcing[i] && orig.outsourcing[i].count!==o.count){
+        rows.push({work_date:finalWorkingDate, site_label:siteLabel, item_type:'outsourcing', item_label:o.company, before_value:String(orig.outsourcing[i].count), after_value:String(o.count)});
+      }
+    });
+  });
+  if(rows.length) await dbInsert('placement_change_log', rows);
+}
+
+function buildFinalDiffMessage() {
+  const date=formatDate(finalWorkingDate);
+  let changedBlocks=[];
+  finalCurrent.sites.forEach((cur,idx)=>{
+    const orig=finalOriginal.sites[idx];
+    let lines=[];
+    cur.staff.forEach((e,i)=>{ if(orig.staff[i] && orig.staff[i].attend!==e.attend) lines.push(`・${e.name}：${e.attend?'出勤':'欠勤'}`); });
+    cur.freeStaff.forEach((f,i)=>{ if(orig.freeStaff[i] && orig.freeStaff[i].attend!==f.attend) lines.push(`・${f.name}（臨時）：${f.attend?'出勤':'欠勤'}`); });
+    cur.outsourcing.forEach((o,i)=>{
+      if(orig.outsourcing[i] && orig.outsourcing[i].count!==o.count){
+        const delta=o.count-orig.outsourcing[i].count;
+        lines.push(`・${o.company}：${orig.outsourcing[i].count}→${o.count}名（${delta>0?'+':''}${delta}）`);
+      }
+    });
+    if(lines.length){
+      const typeStr = cur.workType?` ◎${cur.workType==='常用'?'常':'請'}`:'';
+      changedBlocks.push(`■${cur.gencon||''}／${cur.siteName||''}${typeStr}\n${lines.join('\n')}`);
+    }
+  });
+  let msg='━━━━━━━━━━━━━━━━\n';
+  msg+='🔁 当日確定版　変更のご連絡\n';
+  msg+='━━━━━━━━━━━━━━━━\n';
+  if(date) msg+=`📅 ${date}\n\n`;
+  if(!changedBlocks.length){ msg+='本日、配置に変更はありません。'; }
+  else { msg+=changedBlocks.join('\n\n'); }
+  return msg;
+}
+
+async function openFinalMessageModal() {
+  await saveFinalVersion();
+  document.getElementById('outputText').textContent=buildFinalDiffMessage();
+  document.getElementById('copyBtn').textContent='コピーする → LINEに貼り付け';
+  document.getElementById('copyBtn').classList.remove('done');
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+// =========================================
 // ADMIN
 // =========================================
 function renderAdmin() {
-  renderAdmList('admStaffList', masters.staff, removeStaffM,
+  renderAdmList('admStaffList', [...masters.staff].sort((a,b)=>a.name.localeCompare(b.name,'ja')), removeStaffM,
     item=>`<span class="adm-badge ${item.role}">${item.role}</span>${esc(item.name)}`);
-  renderAdmSimple('admGenconList', masters.gencon, removeGenconM);
-  renderAdmSimple('admSiteNameList', masters.siteName, removeSiteNameM);
+  renderAdminGencon();
   renderAdmSimple('admMarkList', masters.mark, removeMarkM);
   renderAdmSimple('admToolList', masters.tool, removeToolM);
   renderAdmSimple('admVehicleList', masters.vehicle, removeVehicleM);
@@ -1176,113 +1630,274 @@ function renderAdmin() {
 function renderAdmList(listId, items, removeFn, renderItem) {
   const ul=document.getElementById(listId); ul.innerHTML='';
   if(!items.length){ ul.innerHTML='<li class="empty-hint">まだ登録がありません</li>'; return; }
-  items.forEach((item,i)=>{
+  items.forEach(item=>{
     const li=document.createElement('li'); li.className='adm-item';
-    li.innerHTML=`<div class="adm-item-name">${renderItem(item)}</div><button class="btn-del" onclick="${removeFn.name}(${i})">✕</button>`;
+    const nameDiv=document.createElement('div'); nameDiv.className='adm-item-name'; nameDiv.innerHTML=renderItem(item);
+    const delBtn=document.createElement('button'); delBtn.className='btn-del'; delBtn.textContent='✕';
+    delBtn.onclick=()=>removeFn(item.id);
+    li.appendChild(nameDiv); li.appendChild(delBtn);
     ul.appendChild(li);
   });
 }
 function renderAdmSimple(listId, items, removeFn) {
-  renderAdmList(listId, items, removeFn, item=>esc(item));
+  renderAdmList(listId, items, removeFn, item=>esc(item.name));
 }
 
-function addStaffM() {
+async function addStaffM() {
   const name=document.getElementById('newStaffName').value.trim();
   const role=document.getElementById('newStaffRole').value;
   if(!name) return;
-  masters.staff.push({name,role}); saveAll();
-  document.getElementById('newStaffName').value='';
-  renderAdmin(); refreshAllStaffChips();
+  try {
+    const [row] = await dbInsert('staff_master', {name, role});
+    masters.staff.push({id:row.id, name:row.name, role:row.role});
+    document.getElementById('newStaffName').value='';
+    renderAdmin(); refreshAllStaffChips();
+  } catch(e){ showSyncError(e); }
 }
-function removeStaffM(idx) {
-  const name=masters.staff[idx].name; masters.staff.splice(idx,1);
-  state.sites.forEach(s=>{ s.staff=s.staff.filter(e=>e.name!==name); });
-  state.holidayStaff=state.holidayStaff.filter(n=>n!==name);
-  saveAll(); renderAdmin(); refreshAllStaffChips();
-}
-
-function addGenconM() {
-  const val=document.getElementById('newGencon').value.trim();
-  if(!val||masters.gencon.includes(val)) return;
-  masters.gencon.push(val); saveAll();
-  document.getElementById('newGencon').value='';
-  renderAdmin(); state.sites.forEach(s=>renderGenconChips(s));
-}
-function removeGenconM(idx) {
-  const name=masters.gencon[idx]; masters.gencon.splice(idx,1);
-  state.sites.forEach(s=>{ if(s.gencon===name) s.gencon=''; });
-  saveAll(); renderAdmin(); state.sites.forEach(s=>renderGenconChips(s));
+async function removeStaffM(id) {
+  const s = masters.staff.find(x=>x.id===id); if(!s) return;
+  try {
+    await dbDelete('staff_master', `id=eq.${id}`);
+    masters.staff = masters.staff.filter(x=>x.id!==id);
+    state.sites.forEach(st=>{ st.staff = st.staff.filter(e=>e.name!==s.name); });
+    state.holidayStaff = state.holidayStaff.filter(n=>n!==s.name);
+    queueSaveState(); renderAdmin(); refreshAllStaffChips(); renderSiteList();
+  } catch(e){ showSyncError(e); }
 }
 
-// ---- free site name input per card ----
-function addFreeSiteName(siteId) {
-  const inp = document.getElementById('siteNameFree_' + siteId);
-  const val = inp.value.trim();
-  if (!val) return;
-  // マスターに未登録なら追加
-  if (!masters.siteName.includes(val)) {
-    masters.siteName.push(val);
-  }
-  const site = getSite(siteId);
-  if (site) {
-    site.siteName = val;
-    saveAll();
-    state.sites.forEach(s => renderSiteNameChips(s));
-    updateField(siteId, 'siteName', val);
-  }
-  inp.value = '';
+// ---- ゼネコン・現場（ネスト管理） ----
+function renderAdminGencon() {
+  const container = document.getElementById('admGenconList');
+  container.innerHTML='';
+  if(!masters.gencon.length){ container.innerHTML='<div class="empty-hint">まだ登録がありません</div>'; return; }
+  const list = sortByKana(masters.gencon);
+  list.forEach(g=>{
+    const block = document.createElement('div'); block.className='gencon-block';
+    const sites = sortByKana(masters.site.filter(s=>s.genconId===g.id));
+    const head=document.createElement('div'); head.className='gencon-block-head';
+    head.innerHTML=`
+      <div class="gencon-block-name">${esc(g.name)} <span class="gencon-block-kana">（${esc(g.kana)}）</span></div>
+    `;
+    const editBtn=document.createElement('button'); editBtn.className='btn-edit-mini'; editBtn.textContent='✎ 編集';
+    editBtn.onclick=()=>editGenconM(g.id);
+    const delBtn=document.createElement('button'); delBtn.className='btn-del'; delBtn.textContent='✕';
+    delBtn.onclick=()=>removeGenconM(g.id);
+    head.appendChild(editBtn); head.appendChild(delBtn);
+    block.appendChild(head);
+
+    const ul=document.createElement('ul'); ul.className='adm-list'; ul.style.margin='8px 0';
+    if(!sites.length){
+      ul.innerHTML='<li class="empty-hint" style="padding:8px 0;">現場未登録</li>';
+    } else {
+      sites.forEach(s=>{
+        const li=document.createElement('li'); li.className='adm-item';
+        li.innerHTML=`<div class="adm-item-name">${esc(s.name)} <span class="type-badge ${s.workType==='常用'?'jo':'uke'}">${s.workType==='常用'?'常':'請'}</span> <span style="font-size:11px;color:var(--gray)">（${esc(s.kana)}）</span></div>`;
+        const toggleBtn=document.createElement('button'); toggleBtn.className='btn-edit-mini'; toggleBtn.textContent='常⇄請';
+        toggleBtn.onclick=()=>toggleSiteTypeM(s.id);
+        const editBtn2=document.createElement('button'); editBtn2.className='btn-edit-mini'; editBtn2.textContent='✎';
+        editBtn2.onclick=()=>editSiteM(s.id);
+        const delBtn2=document.createElement('button'); delBtn2.className='btn-del'; delBtn2.textContent='✕';
+        delBtn2.onclick=()=>removeSiteM(s.id);
+        li.appendChild(toggleBtn); li.appendChild(editBtn2); li.appendChild(delBtn2);
+        ul.appendChild(li);
+      });
+    }
+    block.appendChild(ul);
+
+    const addRow=document.createElement('div'); addRow.className='adm-add-row';
+    addRow.innerHTML=`
+      <input type="text" id="newSiteName_${g.id}" placeholder="現場名">
+      <input type="text" id="newSiteKana_${g.id}" placeholder="読み仮名">
+      <select class="role-sel" id="newSiteType_${g.id}"><option value="常用">常用</option><option value="請負">請負</option></select>
+    `;
+    const addBtn=document.createElement('button'); addBtn.className='btn-small'; addBtn.textContent='追加';
+    addBtn.onclick=()=>addSiteM(g.id);
+    addRow.appendChild(addBtn);
+    block.appendChild(addRow);
+
+    container.appendChild(block);
+  });
 }
 
-function addSiteNameM() {
-  const val=document.getElementById('newSiteName').value.trim();
-  if(!val||masters.siteName.includes(val)) return;
-  masters.siteName.push(val); saveAll();
-  document.getElementById('newSiteName').value='';
-  renderAdmin(); refreshAllSiteNameChips();
+async function addGenconM() {
+  const nameEl=document.getElementById('newGenconName'), kanaEl=document.getElementById('newGenconKana');
+  const name=nameEl.value.trim(), kana=toHiragana(kanaEl.value.trim());
+  if(!name||!kana) { alert('ゼネコン名と読み仮名の両方を入力してください'); return; }
+  try {
+    const [row] = await dbInsert('gencon_master', {name, kana});
+    masters.gencon.push({id:row.id, name:row.name, kana:row.kana});
+    nameEl.value=''; kanaEl.value='';
+    renderAdmin();
+  } catch(e){ showSyncError(e); }
 }
-function removeSiteNameM(idx) {
-  const name=masters.siteName[idx]; masters.siteName.splice(idx,1);
-  state.sites.forEach(s=>{ if(s.siteName===name) s.siteName=''; });
-  saveAll(); renderAdmin(); refreshAllSiteNameChips();
+async function editGenconM(id) {
+  const g = masters.gencon.find(x=>x.id===id); if(!g) return;
+  const name = prompt('ゼネコン・元請け名', g.name); if(name===null||!name.trim()) return;
+  const kana = prompt('読み仮名（ひらがな）', g.kana||''); if(kana===null||!kana.trim()) return;
+  g.name=name.trim(); g.kana=toHiragana(kana.trim());
+  try {
+    await dbUpdate('gencon_master', `id=eq.${id}`, {name:g.name, kana:g.kana});
+    renderAdmin();
+  } catch(e){ showSyncError(e); }
+}
+async function removeGenconM(id) {
+  if(!confirm('このゼネコンと紐づく現場も全て削除されます。よろしいですか？')) return;
+  try {
+    await dbDelete('gencon_master', `id=eq.${id}`);
+    masters.gencon = masters.gencon.filter(g=>g.id!==id);
+    masters.site = masters.site.filter(s=>s.genconId!==id);
+    state.sites.forEach(s=>{ if(s.genconId===id){ s.genconId=''; s.gencon=''; s.siteId=''; s.siteName=''; s.workType=''; } });
+    queueSaveState(); renderAdmin(); renderSiteList();
+  } catch(e){ showSyncError(e); }
+}
+async function addSiteM(genconId) {
+  const nameEl=document.getElementById('newSiteName_'+genconId);
+  const kanaEl=document.getElementById('newSiteKana_'+genconId);
+  const typeEl=document.getElementById('newSiteType_'+genconId);
+  const name=nameEl.value.trim(), kana=toHiragana(kanaEl.value.trim()), workType=typeEl.value;
+  if(!name||!kana) { alert('現場名と読み仮名の両方を入力してください'); return; }
+  try {
+    const [row] = await dbInsert('site_master', {gencon_id:genconId, name, kana, work_type:workType});
+    masters.site.push({id:row.id, genconId:row.gencon_id, name:row.name, kana:row.kana, workType:row.work_type});
+    renderAdmin();
+  } catch(e){ showSyncError(e); }
+}
+async function editSiteM(id) {
+  const s = masters.site.find(x=>x.id===id); if(!s) return;
+  const name = prompt('現場名', s.name); if(name===null||!name.trim()) return;
+  const kana = prompt('読み仮名（ひらがな）', s.kana||''); if(kana===null||!kana.trim()) return;
+  s.name=name.trim(); s.kana=toHiragana(kana.trim());
+  try {
+    await dbUpdate('site_master', `id=eq.${id}`, {name:s.name, kana:s.kana});
+    renderAdmin(); state.sites.forEach(cs=>renderSiteNameChips(cs));
+  } catch(e){ showSyncError(e); }
+}
+async function toggleSiteTypeM(id) {
+  const s = masters.site.find(x=>x.id===id); if(!s) return;
+  s.workType = s.workType==='常用' ? '請負' : '常用';
+  try {
+    await dbUpdate('site_master', `id=eq.${id}`, {work_type:s.workType});
+    renderAdmin();
+    state.sites.forEach(cs=>{
+      if(cs.siteId===id) cs.workType = s.workType;
+      renderSiteNameChips(cs);
+    });
+    queueSaveState();
+  } catch(e){ showSyncError(e); }
+}
+async function removeSiteM(id) {
+  try {
+    await dbDelete('site_master', `id=eq.${id}`);
+    masters.site = masters.site.filter(s=>s.id!==id);
+    state.sites.forEach(s=>{ if(s.siteId===id){ s.siteId=''; s.siteName=''; s.workType=''; } });
+    queueSaveState(); renderAdmin(); renderSiteList();
+  } catch(e){ showSyncError(e); }
 }
 
-function addMarkM() {
+async function addMarkM() {
   const val=document.getElementById('newMark').value.trim();
-  if(!val||masters.mark.includes(val)) return;
-  masters.mark.push(val); saveAll();
-  document.getElementById('newMark').value='';
-  renderAdmin(); state.sites.forEach(s=>renderMarkChips(s));
+  if(!val) return;
+  try {
+    const [row] = await dbInsert('mark_master', {name:val});
+    masters.mark.push({id:row.id, name:row.name});
+    document.getElementById('newMark').value='';
+    renderAdmin(); state.sites.forEach(s=>renderMarkChips(s));
+  } catch(e){ showSyncError(e); }
 }
-function removeMarkM(idx) {
-  const name=masters.mark[idx]; masters.mark.splice(idx,1);
-  state.sites.forEach(s=>{ if(s.mark===name) s.mark=''; });
-  saveAll(); renderAdmin(); state.sites.forEach(s=>renderMarkChips(s));
+async function removeMarkM(id) {
+  const m = masters.mark.find(x=>x.id===id); if(!m) return;
+  try {
+    await dbDelete('mark_master', `id=eq.${id}`);
+    masters.mark = masters.mark.filter(x=>x.id!==id);
+    state.sites.forEach(s=>{ if(s.mark===m.name) s.mark=''; });
+    queueSaveState(); renderAdmin(); state.sites.forEach(s=>renderMarkChips(s));
+  } catch(e){ showSyncError(e); }
 }
 
-function addToolM() {
+async function addToolM() {
   const val=document.getElementById('newTool').value.trim();
-  if(!val||masters.tool.includes(val)) return;
-  masters.tool.push(val); saveAll();
-  document.getElementById('newTool').value='';
-  renderAdmin(); state.sites.forEach(s=>renderStaffRows(s));
+  if(!val) return;
+  try {
+    const [row] = await dbInsert('tool_master', {name:val});
+    masters.tool.push({id:row.id, name:row.name});
+    document.getElementById('newTool').value='';
+    renderAdmin(); state.sites.forEach(s=>{ renderStaffRows(s); renderOutsourcing(s); });
+  } catch(e){ showSyncError(e); }
 }
-function removeToolM(idx) {
-  const name=masters.tool[idx]; masters.tool.splice(idx,1);
-  state.sites.forEach(s=>s.staff.forEach(e=>{ e.tools=e.tools.filter(t=>t.name!==name); }));
-  saveAll(); renderAdmin(); state.sites.forEach(s=>renderStaffRows(s));
+async function removeToolM(id) {
+  const t = masters.tool.find(x=>x.id===id); if(!t) return;
+  try {
+    await dbDelete('tool_master', `id=eq.${id}`);
+    masters.tool = masters.tool.filter(x=>x.id!==id);
+    state.sites.forEach(s=>{
+      s.staff.forEach(e=>{ e.tools=e.tools.filter(x=>x.name!==t.name); });
+      s.outsourcing.forEach(o=>{ o.tools=o.tools.filter(x=>x.name!==t.name); });
+    });
+    queueSaveState(); renderAdmin(); state.sites.forEach(s=>{ renderStaffRows(s); renderOutsourcing(s); });
+  } catch(e){ showSyncError(e); }
 }
 
-function addVehicleM() {
+async function addVehicleM() {
   const val=document.getElementById('newVehicle').value.trim();
-  if(!val||masters.vehicle.includes(val)) return;
-  masters.vehicle.push(val); saveAll();
-  document.getElementById('newVehicle').value='';
-  renderAdmin(); state.sites.forEach(s=>renderVehicleChips(s));
+  if(!val) return;
+  try {
+    const [row] = await dbInsert('vehicle_master', {name:val});
+    masters.vehicle.push({id:row.id, name:row.name});
+    document.getElementById('newVehicle').value='';
+    renderAdmin(); state.sites.forEach(s=>{ renderVehicleChips(s); renderOutsourcing(s); });
+  } catch(e){ showSyncError(e); }
 }
-function removeVehicleM(idx) {
-  const name=masters.vehicle[idx]; masters.vehicle.splice(idx,1);
-  state.sites.forEach(s=>{ s.vehicle=s.vehicle.filter(v=>v!==name); });
-  saveAll(); renderAdmin(); state.sites.forEach(s=>renderVehicleChips(s));
+async function removeVehicleM(id) {
+  const v = masters.vehicle.find(x=>x.id===id); if(!v) return;
+  try {
+    await dbDelete('vehicle_master', `id=eq.${id}`);
+    masters.vehicle = masters.vehicle.filter(x=>x.id!==id);
+    state.sites.forEach(s=>{
+      s.vehicle=s.vehicle.filter(x=>x!==v.name);
+      s.outsourcing.forEach(o=>{ o.vehicles=o.vehicles.filter(x=>x!==v.name); });
+    });
+    queueSaveState(); renderAdmin(); state.sites.forEach(s=>{ renderVehicleChips(s); renderOutsourcing(s); });
+  } catch(e){ showSyncError(e); }
+}
+
+// =========================================
+// データ移行（localStorage → Supabase、初回のみ）
+// =========================================
+async function migrateLocalToSupabaseIfNeeded() {
+  const localMastersRaw = localStorage.getItem('gapp_masters');
+  if(!localMastersRaw) return;
+  const hasRemoteData = masters.gencon.length || masters.site.length || masters.staff.length || masters.tool.length || masters.vehicle.length || masters.mark.length;
+  if(hasRemoteData) return;
+  let old;
+  try { old = JSON.parse(localMastersRaw); } catch(e){ return; }
+  try {
+    if(old.staff && old.staff.length){
+      const rows = await dbInsert('staff_master', old.staff.map(s=>({name:s.name, role:s.role})));
+      masters.staff = rows.map(r=>({id:r.id, name:r.name, role:r.role}));
+    }
+    if(old.mark && old.mark.length){
+      const rows = await dbInsert('mark_master', old.mark.map(m=>({name:m})));
+      masters.mark = rows.map(r=>({id:r.id, name:r.name}));
+    }
+    if(old.tool && old.tool.length){
+      const rows = await dbInsert('tool_master', old.tool.map(t=>({name:t})));
+      masters.tool = rows.map(r=>({id:r.id, name:r.name}));
+    }
+    if(old.vehicle && old.vehicle.length){
+      const rows = await dbInsert('vehicle_master', old.vehicle.map(v=>({name:v})));
+      masters.vehicle = rows.map(r=>({id:r.id, name:r.name}));
+    }
+    if(old.gencon && old.gencon.length){
+      const rows = await dbInsert('gencon_master', old.gencon.map(g=>({name:g, kana:g})));
+      masters.gencon = rows.map(r=>({id:r.id, name:r.name, kana:r.kana}));
+      if(old.siteName && old.siteName.length && masters.gencon.length){
+        const targetGenconId = masters.gencon[0].id;
+        const siteRows = await dbInsert('site_master', old.siteName.map(n=>({gencon_id:targetGenconId, name:n, kana:n, work_type:'常用'})));
+        masters.site = siteRows.map(r=>({id:r.id, genconId:r.gencon_id, name:r.name, kana:r.kana, workType:r.work_type}));
+      }
+    }
+    alert('過去のデータをサーバーに移行しました。読み仮名や、現場とゼネコンの紐づけは管理画面の「✎編集」から確認・修正してください。');
+  } catch(e){ showSyncError(e); }
 }
 
 // =========================================
@@ -1300,8 +1915,8 @@ function esc(str) {
 }
 
 // Enter keys
-[['newStaffName',addStaffM],['newGencon',addGenconM],['newSiteName',addSiteNameM],
- ['newMark',addMarkM],['newTool',addToolM],['newVehicle',addVehicleM]
+[['newStaffName',addStaffM],['newGenconName',addGenconM],['newMark',addMarkM],
+ ['newTool',addToolM],['newVehicle',addVehicleM]
 ].forEach(([id,fn])=>{
   const el=document.getElementById(id);
   if(el) el.addEventListener('keypress',e=>{ if(e.key==='Enter') fn(); });
@@ -1310,25 +1925,50 @@ function esc(str) {
 // =========================================
 // INIT
 // =========================================
-(function init(){
-  loadAll();
+async function init(){
+  try {
+    const [gencons, sites, staffs, marks, tools, vehicles] = await Promise.all([
+      dbSelect('gencon_master'),
+      dbSelect('site_master'),
+      dbSelect('staff_master'),
+      dbSelect('mark_master'),
+      dbSelect('tool_master'),
+      dbSelect('vehicle_master'),
+    ]);
+    masters.gencon = gencons.map(g=>({id:g.id,name:g.name,kana:g.kana}));
+    masters.site = sites.map(s=>({id:s.id,genconId:s.gencon_id,name:s.name,kana:s.kana,workType:s.work_type}));
+    masters.staff = staffs.map(s=>({id:s.id,name:s.name,role:s.role}));
+    masters.mark = marks.map(m=>({id:m.id,name:m.name}));
+    masters.tool = tools.map(t=>({id:t.id,name:t.name}));
+    masters.vehicle = vehicles.map(v=>({id:v.id,name:v.name}));
+    await migrateLocalToSupabaseIfNeeded();
+  } catch(e){ showSyncError(e); }
+
   const di=document.getElementById('workDate');
-  if(state.workDate){ di.value=state.workDate; }
-  else {
-    const t=new Date(); t.setDate(t.getDate()+1);
-    di.value=t.toISOString().split('T')[0];
-    state.workDate=di.value; saveAll();
-  }
-  siteCounter=state.sites.reduce((max,s)=>Math.max(max,parseInt(s.id.split('_')[1])||0),0);
+  let targetDate;
+  const savedDate = localStorage.getItem('gapp_lastDate');
+  if(savedDate){ targetDate = savedDate; }
+  else { const t=new Date(); t.setDate(t.getDate()+1); targetDate = t.toISOString().split('T')[0]; }
+  di.value = targetDate;
+  state.workDate = targetDate;
+
+  try {
+    const rows = await dbSelect('placement_records', `work_date=eq.${targetDate}&select=*`);
+    if(rows && rows.length){
+      state.sites = rows[0].plan_payload.sites || [];
+      state.holidayStaff = rows[0].plan_payload.holidayStaff || [];
+    }
+  } catch(e){ showSyncError(e); }
+
+  siteCounter=state.sites.reduce((max,s)=>Math.max(max,parseInt((s.id||'site_0').split('_')[1])||0),0);
   renderSiteList();
   renderHolidayChips();
-  // FAB初期表示（配置入力がデフォルト）
   const fab=document.getElementById('fabAddSite');
   if(fab) fab.classList.add('visible');
-  // ロゴ設定
   const logoImg=document.getElementById('logoImg');
   if(logoImg) logoImg.src=LOGO_B64;
-})();
+}
+init();
 </script>
 </body>
 </html>
