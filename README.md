@@ -18,7 +18,7 @@
 ## 公開URL
 
 - GitHub: https://github.com/taguchi-gai/genba-haiichi-app
-- Netlify: https://stirring-heliotrope-f346a1.netlify.app（URL変更予定）
+- Netlify: https://genba-haichi.netlify.app
 
 ## ファイル構成
 

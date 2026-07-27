@@ -171,7 +171,7 @@ Netlifyが自動検知・30秒で反映
 ```
 
 - GitHub repo: taguchi-gai/genba-haiichi-app
-- Netlify: stirring-heliotrope-f346a1.netlify.app
+- Netlify: genba-haichi.netlify.app
 - Supabase Project: taguchi-gai's Org / Kurayakougyou-field deployment（rfxlwdqzccgerorhlmvg）
 
 ---
