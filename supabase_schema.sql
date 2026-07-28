@@ -50,6 +50,14 @@ create table if not exists vehicle_master (
   created_at timestamptz default now()
 );
 
+-- 外注会社マスタ
+create table if not exists outsource_company_master (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  kana text not null,
+  created_at timestamptz default now()
+);
+
 -- 日別配置データ（前日プラン／当日確定版をJSONBで保持）
 create table if not exists placement_records (
   id uuid primary key default gen_random_uuid(),
@@ -83,6 +91,7 @@ alter table staff_master enable row level security;
 alter table mark_master enable row level security;
 alter table tool_master enable row level security;
 alter table vehicle_master enable row level security;
+alter table outsource_company_master enable row level security;
 alter table placement_records enable row level security;
 alter table placement_change_log enable row level security;
 
@@ -92,6 +101,7 @@ create policy "anon_all_staff_master" on staff_master for all using (true) with 
 create policy "anon_all_mark_master" on mark_master for all using (true) with check (true);
 create policy "anon_all_tool_master" on tool_master for all using (true) with check (true);
 create policy "anon_all_vehicle_master" on vehicle_master for all using (true) with check (true);
+create policy "anon_all_outsource_company_master" on outsource_company_master for all using (true) with check (true);
 create policy "anon_all_placement_records" on placement_records for all using (true) with check (true);
 create policy "anon_all_placement_change_log" on placement_change_log for all using (true) with check (true);
 

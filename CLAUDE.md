@@ -20,7 +20,7 @@ v3まではlocalStorageのみでデータを保存していたが、「PC再起�
 
 ---
 
-## 現在のバージョン: v4（index.html）
+## 現在のバージョン: v4.1（index.html）
 
 ### アーキテクチャ
 
@@ -53,9 +53,10 @@ state = {
     mark: '',
     staff: [{ name:'', tools:[{name:'',qty:1}], attend:true }],   // attendは当日確定版の出勤/欠勤フラグ
     freeStaff: [{ name:'', attend:true }],
-    outsourcing: [{ company:'', count:1, tools:[{name:'',qty:1}], vehicles:[] }], // 旧「名前なし人員」を置換
+    outsourcing: [{ companyId:'', company:'', count:1, tools:[{name:'',qty:1}], vehicles:[] }], // 旧「名前なし人員」を置換。companyIdはoutsource_company_master参照
     vehicle: [],
-    notes: ''
+    notes: '',
+    _collapsed: false  // 現場カードの折りたたみ状態（当日保存はされるが表示制御用の一時フラグ）
   }]
 }
 
@@ -66,7 +67,8 @@ masters = {
   site: [{id,genconId,name,kana,workType}], // ゼネコンに紐づく現場
   mark: [{id,name}],
   tool: [{id,name}],
-  vehicle: [{id,name}]
+  vehicle: [{id,name}],
+  outsourceCompany: [{id,name,kana}] // 外注会社マスタ（読み仮名を保持、配置入力ではチップ選択）
 }
 ```
 
@@ -80,6 +82,7 @@ masters = {
 | `mark_master` | 現場マーク選択肢 |
 | `tool_master` | 道具マスタ |
 | `vehicle_master` | 車両マスタ |
+| `outsource_company_master` | 外注会社マスタ（name, kana） |
 | `placement_records` | 日別配置（plan_payload=前日プラン, final_payload=当日確定版, work_date一意） |
 | `placement_change_log` | 当日確定版で発生した変更の監査ログ |
 
@@ -109,7 +112,8 @@ masters = {
 - **ゼネコン⇄現場の紐づけ**: 現場は必ずいずれかのゼネコンに属する（`site_master.gencon_id`）。配置入力ではゼネコンを選ぶと、そのゼネコンの現場のみが選択肢に出る
 - **常用／請負**: 現場ごとに指定。表示は「常」＝赤バッジ、「請」＝青バッジ
 - **かな検索・50音順**: ゼネコン・現場は管理画面で読み仮名（ひらがな）を必須登録。検索欄はひらがな・カタカナ・漢字の部分一致に対応
-- **外注**: 会社名＋人数のみ（個人名は入力しない）。管理画面で登録済みの道具・車両を配置時に選択可能
+- **外注**: 会社名＋人数のみ（個人名は入力しない）。管理画面で事前登録した外注会社をチップ選択（検索・50音順対応）、その場での新規登録も可能。管理画面で登録済みの道具・車両を配置時に選択可能
+- **現場カードの折りたたみ**: ヘッダーバー（青帯）タップで個別に折りたたみ／展開。折りたたみ時は人数・車両有無を簡易表示。2件以上で「全て折りたたむ/開く」ボタンを表示
 - **当日確定版**: 前日のplan_payloadをオリジナルとして保持し、当日は自社/臨時スタッフの出勤・欠勤トグル、外注人数のプルダウン変更のみ可能（行の追加・削除は不可、差分計算のため配列の並びを固定）。保存するとfinal_payloadを更新し、変更のみ`placement_change_log`に追記
 - **スタッフの排他制御**: あるスタッフが現場Aで選択されたら、現場Bでは薄く表示・選択不可（現場名の排他制御も同様、site_masterのidで判定）
 - **休みスタッフ**: トップでチェックすると、全現場のスタッフチップが薄く表示・選択不可
