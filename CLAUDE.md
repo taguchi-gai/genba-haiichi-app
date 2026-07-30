@@ -20,7 +20,7 @@ v3まではlocalStorageのみでデータを保存していたが、「PC再起�
 
 ---
 
-## 現在のバージョン: v4.2（index.html）
+## 現在のバージョン: v4.3（index.html）
 
 ### アーキテクチャ
 
@@ -93,7 +93,7 @@ masters = {
 | `dbSelect/dbInsert/dbUpdate/dbUpsert/dbDelete` | PostgREST APIラッパー |
 | `queueSaveState()` / `persistPlanPayload()` | state変更を500msデバウンスしてplacement_records.plan_payloadへupsert |
 | `toHiragana/sortByKana/filterByQuery` | かな正規化・50音順ソート・検索フィルタ |
-| `onWorkDateChange()` | 作業日変更時に該当日のplan_payloadを読み込み |
+| `changeWorkDate(dateStr)` | 作業日変更時に該当日のplan_payloadを読み込み。配置入力(#workDate)・確認送信(#confirmWorkDate)どちらの日付欄からも呼ばれ、双方の値を同期 |
 | `migrateLocalToSupabaseIfNeeded()` | 初回起動時、localStorageの旧データをSupabaseへ一度だけ移行 |
 
 ### 主要関数（機能別）
